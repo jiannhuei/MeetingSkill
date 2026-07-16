@@ -1,0 +1,167 @@
+---
+name: meeting-skills
+description: Use when handling end-to-end meeting workflows in Lark, including auth setup, contact resolution, minute transcript analysis, speaker replacement, and minute-scoped todo/summary operations.
+version: 1.0.0
+metadata:
+  requires:
+    bins: ["lark-cli"]
+  cliHelp: "lark-cli minutes --help"
+---
+
+# Meeting Skills
+
+This is a single combined skill for meeting operations.
+
+## Section 1: Shared Auth and Safety Rules
+
+Use these rules before any meeting command.
+
+### Initial setup
+
+```bash
+lark-cli config init
+```
+
+### Authentication quick reference
+
+```bash
+# Login by domain
+lark-cli auth login --domain all --no-wait --json
+lark-cli auth login --domain docs --domain drive --no-wait --json
+
+# Login by specific scope
+lark-cli auth login --scope "<scope>" --no-wait --json
+
+# Check status
+lark-cli auth status --json --verify
+lark-cli whoami
+
+# Logout local session
+lark-cli auth logout --json
+```
+
+### Identity model
+
+- `--as user`: access user-owned resources.
+- `--as bot`: access bot/app-owned resources.
+
+For bot scope issues, guide user to developer console. Do not use `auth login` as a bot-scope fix.
+
+### Permission and confirmation handling
+
+- If `missing_scopes` appears, grant required scopes.
+- For high-risk write confirmation (`exit code 10`), ask user first, then retry with `--yes` only after explicit approval.
+- Prefer `--dry-run` for risky operations.
+
+### JSON output contract
+
+- Success: stdout envelope, exit code 0.
+- Error: stderr envelope, non-zero exit code.
+- Determine success using `ok == true` or exit code 0.
+
+## Section 2: Contact Resolution
+
+Use this section to resolve people before speaker replacement.
+
+### Search and fetch user info
+
+```bash
+# Search by name/email
+lark-cli contact +search-user --query "<name_or_email>"
+
+# Get profile by open_id
+lark-cli contact +get-user --open-id <open_id>
+```
+
+### Rules
+
+- Confirm the exact user when multiple matches exist.
+- Use `open_id` for downstream commands.
+
+## Section 3: Minutes Core Operations
+
+Use this section for minute search, transcript analysis, key points, summary edits, todo edits, speaker replacement, upload, and download.
+
+### Search minutes
+
+```bash
+lark-cli minutes +search --query "<keywords>" --format json
+```
+
+### Get minute products
+
+```bash
+lark-cli minutes +detail --minute-tokens <token> --summary --todo --chapter --keyword --transcript
+```
+
+Without product flags, only basic minute metadata is returned.
+
+### Speaker replacement
+
+1. Get `speaker_id` from minute transcript speaker list.
+2. Resolve target person to `open_id`.
+3. Replace speaker mapping.
+
+```bash
+lark-cli minutes +speaker-replace --minute-token <token> --from-speaker-id <speaker_id> --to-open-id <open_id>
+```
+
+Use `speaker_id`, not display name.
+
+### Minute summary update
+
+```bash
+lark-cli minutes +summary --minute-token <token> --content "<new_summary>"
+```
+
+### Minute todo operations
+
+```bash
+# Add
+lark-cli minutes +todo --minute-token <token> --operation add --content "<todo text>"
+
+# Update
+lark-cli minutes +todo --minute-token <token> --operation update --todo-id <todo_id> --content "<new text>" --is-done true
+
+# Delete
+lark-cli minutes +todo --minute-token <token> --operation delete --todo-id <todo_id>
+```
+
+Fetch todos first to get stable `todo_id` values.
+
+### Upload media to generate minute
+
+```bash
+# Generate minute from uploaded file token
+lark-cli minutes +upload --file-token <file_token>
+
+# Read products after generation
+lark-cli minutes +detail --minute-tokens <minute_token> --wait-ready --summary --todo --chapter --keyword --transcript
+```
+
+### Download minute media
+
+```bash
+lark-cli minutes +download --minute-token <token> --output-dir <relative_dir>
+```
+
+## Section 4: Analysis Guidance for Meeting Outputs
+
+When user asks for meeting summary, key points, or action items:
+
+- Prefer transcript-based analysis over copying existing AI summary.
+- Keep outputs factual and concise.
+- Distinguish clearly between:
+  - factual decisions
+  - open questions
+  - owners and due dates for action items
+
+## Section 5: Scope Boundaries
+
+This skill is focused on meeting operations.
+
+Out of scope:
+
+- Full org hierarchy browsing
+- Non-meeting project/task systems outside minute-scoped todos
+- Non-Lark document systems
