@@ -366,16 +366,16 @@ Commands:
 
 ```bash
 # Search launchable approval definitions by keyword
-lark-cli approval approvals search --data '{"keyword":"è¯·å‡"}' --as user
+lark-cli approval approvals search --data '{"keyword":""}' --as user
 
 # Pagination
-lark-cli approval approvals search --data '{"keyword":"è¯·å‡", "page_token":"example_page_token"}' --as user
+lark-cli approval approvals search --data '{"keyword":"", "page_token":"example_page_token"}' --as user
 
 # Table format for quick browsing
-lark-cli approval approvals search --data '{"keyword":"å‡ºå·®"}' --format table --as user
+lark-cli approval approvals search --data '{"keyword":""}' --format table --as user
 
 # Dry run
-lark-cli approval approvals search --data '{"keyword":"è¯·å‡"}' --as user --dry-run
+lark-cli approval approvals search --data '{"keyword":""}' --as user --dry-run
 ```
 
 Key fields:
@@ -452,7 +452,7 @@ Primary command shape:
 lark-cli approval instances create \
   --data '{
     "approval_code":"7C468A54-8745-2245-9675-08B7C63E7A85",
-    "form":"[{\"id\":\"widget1\",\"type\":\"input\",\"value\":\"è¯·å‡åŠå¤©\"}]",
+    "form":"[{\"id\":\"widget1\",\"type\":\"input\",\"value\":\"\"}]",
     "node_approver_list":[
       {
         "key":"manager_node_id",
@@ -634,7 +634,7 @@ Address:
 	"type": "address",
 	"value": [{
 		"id": "290557",
-		"detailAddress": "è¯¦ç»†çš„åœ°å€"
+		"detailAddress": ""
 	}]
 }
 ```
@@ -663,7 +663,7 @@ Priority of sources:
 Rules by value type:
 
 - `contact`: prefer `open_ids`; resolve names or emails through contact lookup
-- `department`: best if the user provides `open_department_id`; if they say â€œmy departmentâ€ or â€œZhang San's department,â€ resolve through contact data; if multiple departments exist, make the user choose
+- `department`: best if the user provides `open_department_id`; if they say my department or Zhang San's department, resolve through contact data; if multiple departments exist, make the user choose
 - `attachmentV2`: user must provide the uploaded file code; approval skill does not upload files
 - `image` / `imageV2`: user must provide the uploaded file code; approval skill does not upload images
 - `document`: accept token or extract token from a document URL
@@ -710,14 +710,14 @@ Required scope: `approval:instance:write`
 ```bash
 # Preview only
 lark-cli approval instances cc \
-  --data '{"instance_code":"<INSTANCE_CODE>","cc_user_ids":["ou_xxx"],"comment":"æŠ„é€ç»™é¡¹ç›® owner äº†è§£è¿›å±•"}' \
+  --data '{"instance_code":"<INSTANCE_CODE>","cc_user_ids":["ou_xxx"],"comment":" owner "}' \
   --params '{"user_id_type":"open_id"}' \
   --as user \
   --dry-run
 
 # Real write
 lark-cli approval instances cc \
-  --data '{"instance_code":"<INSTANCE_CODE>","cc_user_ids":["ou_xxx"],"comment":"æŠ„é€ç»™ä½ çŸ¥æ‚‰"}' \
+  --data '{"instance_code":"<INSTANCE_CODE>","cc_user_ids":["ou_xxx"],"comment":""}' \
   --params '{"user_id_type":"open_id"}' \
   --as user \
   --yes
@@ -847,19 +847,19 @@ Required scope: `approval:task:write`
 ```bash
 # Preview only
 lark-cli approval tasks approve \
-  --data '{"instance_code":"<INSTANCE_CODE>","task_id":"<TASK_ID>","comment":"åŒæ„"}' \
+  --data '{"instance_code":"<INSTANCE_CODE>","task_id":"<TASK_ID>","comment":""}' \
   --as user \
   --dry-run
 
 # Real approve
 lark-cli approval tasks approve \
-  --data '{"instance_code":"<INSTANCE_CODE>","task_id":"<TASK_ID>","comment":"åŒæ„"}' \
+  --data '{"instance_code":"<INSTANCE_CODE>","task_id":"<TASK_ID>","comment":""}' \
   --as user \
   --yes
 
 # Approve with form backfill
 lark-cli approval tasks approve \
-  --data '{"instance_code":"<INSTANCE_CODE>","task_id":"<TASK_ID>","comment":"åŒæ„å¹¶è¡¥å……ä¿¡æ¯","form":"[{\"id\":\"user_name\",\"type\":\"input\",\"value\":\"Alice\"}]"}' \
+  --data '{"instance_code":"<INSTANCE_CODE>","task_id":"<TASK_ID>","comment":"","form":"[{\"id\":\"user_name\",\"type\":\"input\",\"value\":\"Alice\"}]"}' \
   --as user \
   --yes
 ```
@@ -875,13 +875,13 @@ Required scope: `approval:task:write`
 ```bash
 # Preview only
 lark-cli approval tasks reject \
-  --data '{"instance_code":"<INSTANCE_CODE>","task_id":"<TASK_ID>","comment":"æ‹’ç»"}' \
+  --data '{"instance_code":"<INSTANCE_CODE>","task_id":"<TASK_ID>","comment":""}' \
   --as user \
   --dry-run
 
 # Real reject
 lark-cli approval tasks reject \
-  --data '{"instance_code":"<INSTANCE_CODE>","task_id":"<TASK_ID>","comment":"æ‹’ç»ï¼Œä¿¡æ¯ä¸å®Œæ•´"}' \
+  --data '{"instance_code":"<INSTANCE_CODE>","task_id":"<TASK_ID>","comment":""}' \
   --as user \
   --yes
 ```
@@ -895,14 +895,14 @@ Required scope: `approval:task:write`
 ```bash
 # Preview only
 lark-cli approval tasks transfer \
-  --data '{"instance_code":"<INSTANCE_CODE>","task_id":"<TASK_ID>","transfer_user_id":"ou_xxx","comment":"è¯·ä½ ç»§ç»­å¤„ç†"}' \
+  --data '{"instance_code":"<INSTANCE_CODE>","task_id":"<TASK_ID>","transfer_user_id":"ou_xxx","comment":""}' \
   --params '{"user_id_type":"open_id"}' \
   --as user \
   --dry-run
 
 # Real transfer
 lark-cli approval tasks transfer \
-  --data '{"instance_code":"<INSTANCE_CODE>","task_id":"<TASK_ID>","transfer_user_id":"ou_xxx","comment":"è½¬äº¤ç»™ä½ å¤„ç†"}' \
+  --data '{"instance_code":"<INSTANCE_CODE>","task_id":"<TASK_ID>","transfer_user_id":"ou_xxx","comment":""}' \
   --params '{"user_id_type":"open_id"}' \
   --as user \
   --yes
@@ -917,7 +917,7 @@ Required scope: `approval:task:write`
 ```bash
 # Preview only
 lark-cli approval tasks add_sign \
-  --data '{"instance_code":"<INSTANCE_CODE>","task_id":"<TASK_ID>","add_sign_type":1,"add_sign_user_ids":["ou_xxx"],"approval_method":1,"comment":"å‰åŠ ç­¾ç»™è´¢åŠ¡å¤æ ¸"}' \
+  --data '{"instance_code":"<INSTANCE_CODE>","task_id":"<TASK_ID>","add_sign_type":1,"add_sign_user_ids":["ou_xxx"],"approval_method":1,"comment":""}' \
   --params '{"user_id_type":"open_id"}' \
   --as user \
   --dry-run
@@ -937,13 +937,13 @@ Required scope: `approval:instance:write`
 ```bash
 # Preview only
 lark-cli approval tasks remind \
-  --data '{"instance_code":"<INSTANCE_CODE>","task_ids":["<TASK_ID>"],"comment":"è¯·å°½å¿«å¤„ç†"}' \
+  --data '{"instance_code":"<INSTANCE_CODE>","task_ids":["<TASK_ID>"],"comment":""}' \
   --as user \
   --dry-run
 
 # Real remind
 lark-cli approval tasks remind \
-  --data '{"instance_code":"<INSTANCE_CODE>","task_ids":["<TASK_ID>"],"comment":"è¯·å°½å¿«å®¡æ‰¹è¯¥å•æ®"}' \
+  --data '{"instance_code":"<INSTANCE_CODE>","task_ids":["<TASK_ID>"],"comment":""}' \
   --as user \
   --yes
 ```
@@ -987,7 +987,7 @@ When building `--data`, automatically inject:
 ```json
 {
   "user_ids": [],
-  ...ç”¨æˆ·æä¾›çš„å‚æ•°
+  ...
 }
 ```
 
@@ -1004,7 +1004,7 @@ Do not guess raw API shapes. Check `schema` first.
 
 Resource summary:
 
-- `user_tasks.query` â€” query attendance records
+- `user_tasks.query`  query attendance records
 
 Required scope:
 
@@ -1058,7 +1058,7 @@ lark-cli calendar +get --calendar-id <calendar_id> --event-id <event_id>
 Keyword / time / attendee search:
 
 ```bash
-lark-cli calendar +search-event --query "å‘¨ä¼š" --start 2026-04-20 --end 2026-04-27 --attendee-ids "ou_user1,oc_chat1,omm_room1" --page-token <page_token> --page-size 30
+lark-cli calendar +search-event --query "" --start 2026-04-20 --end 2026-04-27 --attendee-ids "ou_user1,oc_chat1,omm_room1" --page-token <page_token> --page-size 30
 ```
 
 Agenda:
@@ -1098,7 +1098,7 @@ Use `+freebusy` for availability only. Use `+agenda` when event detail is needed
 - An all-day event occupies dates without specific clock time.
 - A time slot is explicit; a time range may be vague.
 - A room is a meeting room resource attendee, not an independently booked object.
-- Users often say â€œcalendarâ€ when they mean an event. Map casual â€œcalendarâ€ intent to event operations.
+- Users often say calendar when they mean an event. Map casual calendar intent to event operations.
 
 ### Intent Routing
 
@@ -1111,16 +1111,16 @@ Use `+freebusy` for availability only. Use `+agenda` when event detail is needed
 ### Time Inference Rules
 
 - Monday is the first day of the week.
-- A phrase like â€œtodayâ€ or â€œtomorrowâ€ should cover the whole day unless the user narrows it.
+- A phrase like today or tomorrow should cover the whole day unless the user narrows it.
 - You cannot schedule a time that is entirely in the past.
 - Exception: a cross-now event whose start is in the past and end is in the future is still valid.
 
 ### Room Rules
 
-- Any â€œbook room,â€ â€œfind room,â€ or â€œsearch roomâ€ request must go through the schedule-meeting workflow.
+- Any book room, find room, or search room request must go through the schedule-meeting workflow.
 - `+room-find` requires an explicit time slot.
 - If the user asks for rooms without a concrete time, first call `+suggestion`.
-- For edits, â€œadd roomâ€ means additive by default; only remove the old room if the user explicitly says replace or remove.
+- For edits, add room means additive by default; only remove the old room if the user explicitly says replace or remove.
 
 ### API Resources
 
@@ -1164,7 +1164,7 @@ Execution summary:
 Hard prohibitions:
 
 - do not skip task-type detection
-- do not treat â€œexisting event anchor + modification verbâ€ as a new event
+- do not treat existing event anchor + modification verb as a new event
 - do not update an existing event before locating a unique `event_id`
 - do not create or update before the user confirms among competing time or room options
 
@@ -1176,7 +1176,7 @@ Edit flow rules:
 
 New-event defaults:
 
-- summary: infer from context, else default to â€œMeetingâ€
+- summary: infer from context, else default to Meeting
 - attendees: default to the user only if nobody else is specified
 - duration: infer from context, else default to 30 minutes
 - if the user gives no time, infer a reasonable near-term range and enter the suggestion flow
@@ -1239,7 +1239,7 @@ Rules:
 
 - if the user gives no time at all, infer a near-term range such as the rest of today or the next two days
 - in edit flows, use the desired new time range, not the old time
-- do not immediately ask â€œWhen do you want it?â€ if no time was provided; start with a reasonable suggestion range
+- do not immediately ask When do you want it? if no time was provided; start with a reasonable suggestion range
 
 If no room is needed:
 
@@ -1270,8 +1270,8 @@ Representative commands:
 # Update title, description, and time
 lark-cli calendar +update \
   --event-id "<EVENT_ID>" \
-  --summary "äº§å“è¯„å®¡" \
-  --description "è¯„å®¡éœ€æ±‚èŒƒå›´ã€æŽ’æœŸä¸Žé£Žé™©" \
+  --summary "" \
+  --description "" \
   --start "2026-03-12T14:00+08:00" \
   --end "2026-03-12T15:00+08:00"
 
@@ -1288,7 +1288,7 @@ lark-cli calendar +update \
 # Replace a room while updating time
 lark-cli calendar +update \
   --event-id "<EVENT_ID>" \
-  --summary "äº§å“è¯„å®¡" \
+  --summary "" \
   --start "2026-03-12T15:00+08:00" \
   --end "2026-03-12T16:00+08:00" \
   --remove-attendee-ids "omm_old_room" \
@@ -1357,7 +1357,7 @@ Typical usage:
 
 ```bash
 # Find Zhang San, then message them
-lark-cli contact +search-user --query "å¼ ä¸‰" --has-chatted --as user
+lark-cli contact +search-user --query "" --has-chatted --as user
 lark-cli im +messages-send --user-id ou_xxx --text "Hi!"
 ```
 
@@ -1412,7 +1412,7 @@ Examples:
 
 ```bash
 # Search by display name
-lark-cli contact +search-user --query "å¼ ä¸‰" --has-chatted
+lark-cli contact +search-user --query "" --has-chatted
 
 # Search by full email
 lark-cli contact +search-user --query "alice@example.com"
@@ -1424,13 +1424,13 @@ lark-cli contact +search-user --user-ids me
 lark-cli contact +search-user --user-ids "ou_a,ou_b,ou_c" --format json
 
 # Multiple filters
-lark-cli contact +search-user --query "çŽ‹" --exclude-external-users --has-enterprise-email
+lark-cli contact +search-user --query "" --exclude-external-users --has-enterprise-email
 
 # Filter-only enumeration
 lark-cli contact +search-user --has-chatted --left-organization
 
 # Fanout query mode
-lark-cli contact +search-user --queries "Alice,Bob,å¼ ä¸‰"
+lark-cli contact +search-user --queries "Alice,Bob,"
 ```
 
 Important output fields:
@@ -1889,11 +1889,11 @@ Example:
 
 ```bash
 # Recommended HTML
-lark-cli mail +send --to alice@example.com --subject 'å‘¨æŠ¥' \
-  --body '<p>æœ¬å‘¨è¿›å±•ï¼š</p><ul><li>å®Œæˆ A æ¨¡å—</li><li>ä¿®å¤ 3 ä¸ª bug</li></ul>'
+lark-cli mail +send --to alice@example.com --subject '' \
+  --body '<p></p><ul><li> A </li><li> 3  bug</li></ul>'
 
 # Plain text only when minimal and explicitly appropriate
-lark-cli mail +reply --message-id <id> --body 'æ”¶åˆ°ï¼Œè°¢è°¢'
+lark-cli mail +reply --message-id <id> --body ''
 ```
 
 ### Reading Efficiency Rule
@@ -2046,11 +2046,11 @@ Purpose: Feishu Tasks for individual tasks, tasklists, members, followers, remin
 ### Core Routing and Search Heuristics
 
 - Read `lark-shared` first.
-- Distinguish between â€œtask searchâ€ and ordinary list retrieval.
+- Distinguish between task search and ordinary list retrieval.
 - If the user explicitly wants search or provides real query keywords such as task names or text fragments, prefer `+search`.
-- If the user provides only range/filter conditions such as â€œsince this year,â€ â€œcompleted,â€ â€œcreated by me,â€ or â€œrelated to me,â€ prefer list-style capabilities instead of search.
-- For â€œrelated to me,â€ â€œfollowed by me,â€ or â€œcreated by me,â€ prefer `+get-related-tasks`.
-- For â€œassigned to meâ€ or â€œmy tasks,â€ prefer `+get-my-tasks`.
+- If the user provides only range/filter conditions such as since this year, completed, created by me, or related to me, prefer list-style capabilities instead of search.
+- For related to me, followed by me, or created by me, prefer `+get-related-tasks`.
+- For assigned to me or my tasks, prefer `+get-my-tasks`.
 - Do not misread time-range phrases alone as the `query` for `+search`.
 
 Tasklist search follows the same rule set:
@@ -2058,13 +2058,13 @@ Tasklist search follows the same rule set:
 - real list-name keyword -> `+tasklist-search`
 - only creator/time/filter conditions -> `tasklists.list` plus local filtering
 
-### â€œTodoâ€ Disambiguation
+### Todo Disambiguation
 
-When the user says â€œtodo,â€ â€œå¾…åŠž,â€ or â€œtask,â€ do not automatically route to this skill.
+When the user says todo, , or task, do not automatically route to this skill.
 
-- If the context is minutes, meeting notes, a `minute_token`, a minutes URL, or â€œadd a todo in that minute,â€ route to the minutes skill instead.
+- If the context is minutes, meeting notes, a `minute_token`, a minutes URL, or add a todo in that minute, route to the minutes skill instead.
 - Use this skill for Feishu tasklists, assignments, due dates, reminders, subtasks, and tasklist membership.
-- Do not use task commands to fake â€œadd a todo into minutes.â€
+- Do not use task commands to fake add a todo into minutes.
 
 ### Output Guidance
 
@@ -2171,11 +2171,11 @@ Use to manage reminders. Remember that reminders depend on the presence of a due
 
 #### `lark-task-get-my-tasks.md`
 
-Use for â€œassigned to meâ€ views. In standup or pending-task scenarios, always pass `--complete=false` when you only want incomplete tasks.
+Use for assigned to me views. In standup or pending-task scenarios, always pass `--complete=false` when you only want incomplete tasks.
 
 #### `lark-task-get-related-tasks.md`
 
-Use for â€œrelated to me,â€ â€œcreated by me,â€ or â€œfollowed by meâ€ style retrieval.
+Use for related to me, created by me, or followed by me style retrieval.
 
 #### `lark-task-search.md`
 
@@ -2209,11 +2209,11 @@ Purpose: orchestrate calendar agenda plus incomplete tasks to generate a standup
 
 ### Use Cases
 
-- â€œWhat do I have today?â€
-- â€œWhat meetings do I have tomorrow?â€
-- â€œShow today's schedule and outstanding tasks.â€
-- â€œGive me a morning summary.â€
-- â€œWhat is still planned this week?â€
+- What do I have today?
+- What meetings do I have tomorrow?
+- Show today's schedule and outstanding tasks.
+- Give me a morning summary.
+- What is still planned this week?
 
 ### Preconditions
 
@@ -2227,11 +2227,11 @@ lark-cli auth login --domain calendar,task
 ### Workflow
 
 ```
-{date} â”€â”¬â”€â–º calendar +agenda [--start/--end]              â”€â”€â–º events and meetings
-        â””â”€â–º task +get-my-tasks --complete=false [--due-end] â”€â”€â–º incomplete tasks
-                    â”‚
-                    â–¼
-              AI summary (time conversion + conflict detection + sorting) â”€â”€â–º standup summary
+{date}  calendar +agenda [--start/--end]               events and meetings
+         task +get-my-tasks --complete=false [--due-end]  incomplete tasks
+                    
+                    
+              AI summary (time conversion + conflict detection + sorting)  standup summary
 ```
 
 ### Step 1: Get Agenda
@@ -2265,7 +2265,7 @@ Important rules:
 
 - if `--complete` is omitted, the command returns both complete and incomplete tasks, which is wrong for a pending standup summary
 - prefer `--due-end` to reduce noise
-- if you also need tasks with no due date, show only those created in the last 30 days and collapse older ones into an â€œother historical tasksâ€ bucket
+- if you also need tasks with no due date, show only those created in the last 30 days and collapse older ones into an other historical tasks bucket
 
 ### Step 3: Summarize
 
@@ -2356,10 +2356,10 @@ When the document contains embedded sheets, Base tables, whiteboards, synced ref
 Common examples:
 
 ```bash
-# å¸¸ç”¨ç¤ºä¾‹
-lark-cli docs +fetch --doc "æ–‡æ¡£URLæˆ–tokenï¼›è‹¥ URL å­˜åœ¨ #share-... é”šç‚¹ï¼Œä¼˜å…ˆä½¿ç”¨é”šç‚¹æ–¹å¼è¯»å–ï¼Œä¸è¦å…¨æ–‡æ‹‰å–"
-lark-cli docs +create --content '<title>æ ‡é¢˜</title><p>å†…å®¹</p>'
-lark-cli docs +update --doc "æ–‡æ¡£URLæˆ–token" --command append --content '<p>å†…å®¹</p>'
+# 
+lark-cli docs +fetch --doc "URLtoken URL  #share-... "
+lark-cli docs +create --content '<title></title><p></p>'
+lark-cli docs +update --doc "URLtoken" --command append --content '<p></p>'
 ```
 
 ## Mandatory Pre-Read Matrix
@@ -2432,11 +2432,11 @@ Key rules:
 Examples:
 
 ```bash
-# åˆ›å»º XML æ–‡æ¡£ï¼ˆé»˜è®¤æ ¼å¼ï¼ŒæŽ¨èï¼‰
-lark-cli docs +create --content '<title>é¡¹ç›®è®¡åˆ’</title><h1>ç›®æ ‡</h1><p>è®°å½•æœ¬å‘¨é‡ç‚¹ã€‚</p>'
+#  XML 
+lark-cli docs +create --content '<title></title><h1></h1><p></p>'
 
-# ä»…å½“ç”¨æˆ·æ˜Žç¡®è¦æ±‚å¯¼å…¥ Markdown æ—¶æ‰ä½¿ç”¨ï¼›æ–‡æ¡£æ ‡é¢˜ç”¨ --titleï¼Œæ­£æ–‡æ ‡é¢˜æŒ‰å†…å®¹è‡ªç„¶ç»„ç»‡
-lark-cli docs +create --doc-format markdown --title "é¡¹ç›®è®¡åˆ’" --content $'## ç›®æ ‡\n\n- æ˜Žç¡®é‡ç‚¹\n- è®°å½•å¾…åŠž'
+#  Markdown  --title
+lark-cli docs +create --doc-format markdown --title "" --content $'## \n\n- \n- '
 ```
 
 If created as `--as bot`, the CLI attempts to grant the current CLI user `full_access` and returns a `permission_grant` object indicating `granted`, `skipped`, or `failed`.
@@ -2464,31 +2464,31 @@ Local fetching is preferred over whole-document reads.
 Examples:
 
 ```bash
-# èŽ·å–æ–‡æ¡£ï¼ˆé»˜è®¤ XMLï¼Œsimpleï¼‰
+#  XMLsimple
 lark-cli docs +fetch --doc "https://xxx.feishu.cn/docx/Z1Fj...tnAc"
 
-# Markdown æ ¼å¼
+# Markdown 
 lark-cli docs +fetch --doc Z1Fj...tnAc --doc-format markdown
 
-# å¸¦ block IDï¼ˆç”¨äºŽåŽç»­ block çº§æ›´æ–°ï¼‰
+#  block ID block 
 lark-cli docs +fetch --doc Z1Fj...tnAc --detail with-ids
 
-# åªæ‹¿ç›®å½•
+# 
 lark-cli docs +fetch --doc Z1Fj...tnAc --scope outline --max-depth 3
 
-# æŒ‰ block id åŒºé—´ç²¾è¯»
+#  block id 
 lark-cli docs +fetch --doc Z1Fj...tnAc --scope range --start-block-id blkA --end-block-id blkB --detail with-ids
 
-# URL å¸¦ #share é€‰åŒºé”šç‚¹æ—¶è‡ªåŠ¨å±€éƒ¨è¯»å–
+# URL  #share 
 lark-cli docs +fetch --doc 'docURL#share-anchor'
 
-# è¯»æ•´ä¸ªç« èŠ‚ï¼ˆä»¥æ ‡é¢˜ id ä¸ºé”šç‚¹ï¼Œè‡ªåŠ¨å±•å¼€åˆ°ä¸‹ä¸€ä¸ªåŒçº§/æ›´é«˜çº§æ ‡é¢˜å‰ï¼‰
+#  id /
 lark-cli docs +fetch --doc Z1Fj...tnAc \
-  --scope section --start-block-id <æ ‡é¢˜id> --detail with-ids
+  --scope section --start-block-id <id> --detail with-ids
 
-# æŒ‰å…³é”®è¯å®šä½ï¼ˆå¤šå…³é”®è¯ç”¨ | åˆ†éš”ï¼Œä»»ä¸€å‘½ä¸­å³è¿”å›žï¼‰
+#  | 
 lark-cli docs +fetch --doc Z1Fj...tnAc \
-  --scope keyword --keyword "éƒ¨ç½²|å‘å¸ƒ|ä¸Šçº¿"
+  --scope keyword --keyword "||"
 ```
 
 When a local scope is returned, `content` is wrapped in a `<fragment>` container. Non-top-level excerpts may appear as `<excerpt top-block-id="..." parent-block-path="...">...</excerpt>`, indicating that only a local excerpt was returned rather than the full surrounding block.
@@ -2512,19 +2512,19 @@ If the user specifies only a `revision_id`, search paginated history entries and
 Examples:
 
 ```bash
-# åˆ—å‡ºåŽ†å²ç‰ˆæœ¬
+# 
 lark-cli docs +history-list --doc "<docx_url_or_token>" --page-size 20
 
-# ç¿»é¡µ
+# 
 lark-cli docs +history-list --doc "<docx_url_or_token>" --page-size 20 --page-token "<page_token>"
 
-# å›žæ»šåˆ°æŒ‡å®š history_version_idï¼ˆé»˜è®¤ç­‰å¾… 30000msï¼‰
+#  history_version_id 30000ms
 lark-cli docs +history-revert --doc "<docx_url_or_token>" --history-version-id 42
 
-# åªå‘èµ·ä»»åŠ¡ï¼Œä¸ç­‰å¾…
+# 
 lark-cli docs +history-revert --doc "<docx_url_or_token>" --history-version-id 42 --wait-timeout-ms 0
 
-# æŸ¥è¯¢å›žæ»šä»»åŠ¡çŠ¶æ€
+# 
 lark-cli docs +history-revert-status --doc "<docx_url_or_token>" --task-id "<task_id>"
 ```
 
@@ -2556,14 +2556,14 @@ Use `docs +media-preview` to preview image or file media from a document. It sav
 Examples:
 
 ```bash
-# é¢„è§ˆå›¾ç‰‡/æ–‡ä»¶ç´ æ
+# /
 lark-cli docs +media-preview --token "Z1Fjxxxxxxxx" --output ./asset
 
-# æŒ‡å®šè¾“å‡ºæ–‡ä»¶åï¼ˆå¸¦æ‰©å±•ååˆ™ä¸ä¼šè‡ªåŠ¨è¡¥å…¨ï¼‰
+# 
 lark-cli docs +media-preview --token "Z1Fjxxxxxxxx" --output ./asset.png
 ```
 
-Use preview for â€œtake a look at this image / attachmentâ€; use `+media-download` for explicit download. Whiteboard thumbnails are not supported by preview and must use `+media-download --type whiteboard`.
+Use preview for take a look at this image / attachment; use `+media-download` for explicit download. Whiteboard thumbnails are not supported by preview and must use `+media-download --type whiteboard`.
 
 ## Reference: `lark-doc-media-download.md`
 
@@ -2572,13 +2572,13 @@ Use `docs +media-download` to download document media or a whiteboard thumbnail.
 Examples:
 
 ```bash
-# ä¸‹è½½å›¾ç‰‡/æ–‡ä»¶ç´ æï¼ˆé»˜è®¤ type=mediaï¼‰
+# / type=media
 lark-cli docs +media-download --token "Z1Fjxxxxxxxx" --output ./asset
 
-# æŒ‡å®šè¾“å‡ºæ–‡ä»¶åï¼ˆå¸¦æ‰©å±•ååˆ™ä¸ä¼šè‡ªåŠ¨è¡¥å…¨ï¼‰
+# 
 lark-cli docs +media-download --token "Z1Fjxxxxxxxx" --output ./asset.png
 
-# ä¸‹è½½ç”»æ¿ç¼©ç•¥å›¾ï¼ˆwhiteboard tokenï¼‰
+# whiteboard token
 lark-cli docs +media-download --type whiteboard --token "wbcnxxxxxxxx" --output ./whiteboard
 ```
 
@@ -2598,30 +2598,30 @@ Source selection rules:
 Examples:
 
 ```bash
-# ðŸŸ¢ æŽ¨èï¼šä»Žå‰ªåˆ‡æ¿ç›´æŽ¥æ’å…¥ï¼ˆæ— éœ€å…ˆå­˜ç›˜ï¼‰
+#  
 lark-cli docs +media-insert --doc doxcnXXX --from-clipboard
 
-# ä»Žæœ¬åœ°æ–‡ä»¶æ’å…¥
-# é™¤äº†ä¸Šä¼ æœ¬åœ°æ–‡ä»¶ï¼Œè¿˜å¯ä»¥åœ¨ `docs +update` æ—¶ç›´æŽ¥é€šè¿‡ç½‘ç»œ URL æ’å…¥å›¾ç‰‡ï¼Œæ— éœ€å…ˆä¸‹è½½åˆ°æœ¬åœ°ï¼š
+# 
+#  `docs +update`  URL 
 lark-cli docs +update --doc "<doc_id>" --command block_insert_after \
-  --block-id "ç›®æ ‡ block_id" \
+  --block-id " block_id" \
   --content '<img href="https://example.com/photo.png"/>'
 
-# æ’å…¥å›¾ç‰‡ï¼ˆé»˜è®¤ï¼‰
+# 
 lark-cli docs +media-insert --doc doxcnXXX --file ./image.png
 
-# doc æ”¯æŒç›´æŽ¥ä¼  docx URLï¼ˆè‡ªåŠ¨æå– document_idï¼‰
+# doc  docx URL document_id
 lark-cli docs +media-insert --doc "https://xxx.feishu.cn/docx/doxcnXXX" --from-clipboard
 
-# å¦‚æžœä¸Šä¸€æ­¥æ˜¯ create-docï¼Œä¼˜å…ˆä¼ è¿”å›žå€¼é‡Œçš„ doc_id
-# ä¸è¦æŠŠ /wiki/... å½¢å¼çš„ doc_url ç›´æŽ¥ä¼ ç»™ docs +media-insert
+#  create-doc doc_id
+#  /wiki/...  doc_url  docs +media-insert
 lark-cli docs +media-insert --doc doxcnReturnedByCreateDoc --file ./image.png
 
-# æ’å…¥æ–‡ä»¶ï¼ˆéžå›¾ç‰‡ï¼‰
+# 
 lark-cli docs +media-insert --doc doxcnXXX --file ./spec.pdf --type file
 
-# å›¾ç‰‡å¯¹é½ä¸Žæè¿°ï¼ˆcaptionï¼‰
-lark-cli docs +media-insert --doc doxcnXXX --from-clipboard --align center --caption "æž¶æž„å›¾"
+# caption
+lark-cli docs +media-insert --doc doxcnXXX --from-clipboard --align center --caption ""
 
 # Insert image with explicit display width (height auto-computed from aspect ratio)
 lark-cli docs +media-insert --doc doxcnXXX --file ./banner.png --width 800 --align center
@@ -2639,22 +2639,22 @@ Docx cover images are not normal body media. Use dedicated cover-resource comman
 Examples:
 
 ```bash
-# ä¸‹è½½å°é¢å›¾ã€‚CLI ä¼šå…ˆè¯»å– document.cover.tokenï¼Œå†ä¸‹è½½å›¾ç‰‡å†…å®¹å¹¶ä¿å­˜åˆ°æœ¬åœ°ã€‚
+# CLI  document.cover.token
 lark-cli docs +resource-download --doc doxcnXXX --type cover --output ./cover
 
-# ä½¿ç”¨æœ¬åœ°æ–‡ä»¶æ›´æ–°å°é¢å›¾ã€‚
+# 
 lark-cli docs +resource-update --doc doxcnXXX --type cover --file ./cover.png
 
-# ä½¿ç”¨å‰ªåˆ‡æ¿å›¾ç‰‡æ›´æ–°å°é¢å›¾ã€‚
+# 
 lark-cli docs +resource-update --doc doxcnXXX --type cover --from-clipboard
 
-# ä½¿ç”¨ HTTPS URL æ›´æ–°å°é¢å›¾ã€‚CLI ä¼šå…ˆä¸‹è½½ URL å†…å®¹ï¼Œå†ä¸Šä¼ å¹¶å†™å…¥ cover.tokenã€‚
+#  HTTPS URL CLI  URL  cover.token
 lark-cli docs +resource-update --doc doxcnXXX --type cover --url "https://example.com/cover.png"
 
-# å¯é€‰ï¼šè®¾ç½®å°é¢å›¾è£åˆ‡åç§»ã€‚
+# 
 lark-cli docs +resource-update --doc doxcnXXX --type cover --file ./cover.png --offset-ratio-x 0.2 --offset-ratio-y 0.8
 
-# åˆ é™¤å°é¢å›¾ï¼›å½“æ–‡æ¡£æœ¬æ¥æ²¡æœ‰å°é¢å›¾æ—¶ä¹ŸæˆåŠŸè¿”å›žã€‚
+# 
 lark-cli docs +resource-delete --doc doxcnXXX --type cover
 ```
 
@@ -2685,88 +2685,88 @@ Lifecycle rules for block IDs:
 Examples:
 
 ```bash
-# ç®€å•æ–‡æœ¬æ›¿æ¢
+# 
 lark-cli docs +update --doc "<doc_id>" --command str_replace \
-  --pattern "å¼ ä¸‰" --content "æŽå››"
+  --pattern "" --content ""
 
-# æ›¿æ¢ä¸ºå¯Œæ–‡æœ¬ï¼ˆåŠ ç²— + é“¾æŽ¥ï¼‰
+#  + 
 lark-cli docs +update --doc "<doc_id>" --command str_replace \
-  --pattern "æ—§é“¾æŽ¥" --content '<b>æ–°é“¾æŽ¥</b> <a href="https://example.com">ç‚¹å‡»æŸ¥çœ‹</a>'
+  --pattern "" --content '<b></b> <a href="https://example.com"></a>'
 
-# ä»…å½“ç”¨æˆ·æ˜Žç¡®è¦æ±‚æ—¶æ‰ä½¿ç”¨ Markdown
+#  Markdown
 lark-cli docs +update --doc "<doc_id>" --command str_replace \
-  --doc-format markdown --pattern "æ—§å†…å®¹" --content "æ–°å†…å®¹"
+  --doc-format markdown --pattern "" --content ""
 
-# Markdown æ¨¡å¼ä¸‹æ”¯æŒè·¨è¡ŒåŒ¹é…ï¼ˆ--pattern ä¸Ž --content éƒ½éœ€è¦çœŸå®žæ¢è¡Œï¼›"..."/'...' é‡Œçš„ \n æ˜¯å­—é¢é‡ï¼‰
-# å¤šè¡Œå†…å®¹æŽ¨è heredoc æˆ– --content @file.mdï¼Œé¿å… shell è½¬ä¹‰è¸©å‘
-lark-cli docs +update --doc "<doc_id>" --command str_replace \
-  --doc-format markdown \
-  --pattern "$(printf '## æ—§æ ‡é¢˜\n\nç¬¬ä¸€æ®µåŽŸæ–‡\n\nç¬¬äºŒæ®µåŽŸæ–‡')" \
-  --content - <<'EOF'
-## æ–°æ ‡é¢˜
-
-æ”¹å†™åŽçš„ç¬¬ä¸€æ®µ
-
-æ”¹å†™åŽçš„ç¬¬äºŒæ®µ
-EOF
-
-# Markdown æ¨¡å¼ä¸‹ä½¿ç”¨ `å‰ç¼€...åŽç¼€` çœç•¥å·åŒ¹é…é¦–å°¾ç‰¹å¾æ˜Žæ˜¾çš„å¤§æ®µå†…å®¹
-# ä¸‹ä¾‹ä¼šæŠŠã€Œ## æ—§æ ‡é¢˜ã€åˆ°ã€Œç»“æŸè¯­ã€‚ã€ä¹‹é—´çš„æ‰€æœ‰å†…å®¹æ•´ä½“æ›¿æ¢
+# Markdown --pattern  --content "..."/'...'  \n 
+#  heredoc  --content @file.md shell 
 lark-cli docs +update --doc "<doc_id>" --command str_replace \
   --doc-format markdown \
-  --pattern "## æ—§æ ‡é¢˜...ç»“æŸè¯­ã€‚" \
+  --pattern "$(printf '## \n\n\n\n')" \
   --content - <<'EOF'
-## æ–°æ ‡é¢˜
+## 
 
-é‡å†™åŽçš„æ­£æ–‡...
 
-æ–°çš„ç»“æŸè¯­ã€‚
+
+
 EOF
 
-# åˆ é™¤æ–‡æœ¬ï¼š--content ä¼ ç©ºå­—ç¬¦ä¸²å³å¯
+# Markdown  `...` 
+# ## 
 lark-cli docs +update --doc "<doc_id>" --command str_replace \
-  --pattern "åºŸå¼ƒçš„å†…å®¹" --content ""
+  --doc-format markdown \
+  --pattern "## ..." \
+  --content - <<'EOF'
+## 
+
+...
+
+
+EOF
+
+# --content 
+lark-cli docs +update --doc "<doc_id>" --command str_replace \
+  --pattern "" --content ""
 ```
 
 ```bash
 lark-cli docs +update --doc "<doc_id>" --command block_insert_after \
-  --block-id "ç›®æ ‡ block_id" \
-  --content '<h2>æ–°ç« èŠ‚</h2><ul><li>è¦ç‚¹ 1</li><li>è¦ç‚¹ 2</li></ul>'
+  --block-id " block_id" \
+  --content '<h2></h2><ul><li> 1</li><li> 2</li></ul>'
 ```
 
 ```bash
 lark-cli docs +update --doc "<doc_id>" --command block_replace \
-  --block-id "ç›®æ ‡ block_id" \
-  --content '<p>æ›¿æ¢åŽçš„æ®µè½å†…å®¹</p>'
+  --block-id " block_id" \
+  --content '<p></p>'
 ```
 
 ```bash
-# åˆ é™¤å¤šä¸ªå—æ—¶ç”¨é€—å· "," åˆ†éš”
+#  "," 
 lark-cli docs +update --doc "<doc_id>" --command block_delete \
   --block-id "block_id_1,block_id_2,block_id_3"
 ```
 
 ```bash
 lark-cli docs +update --doc "<doc_id>" --command overwrite \
-  --content '<title>å…¨æ–°æ–‡æ¡£</title><h1>æ¦‚è¿°</h1><p>æ–°çš„å†…å®¹</p>'
+  --content '<title></title><h1></h1><p></p>'
 ```
 
 ```bash
 lark-cli docs +update --doc "<doc_id>" --command append \
-  --content '<h2>æ–°å¢žç« èŠ‚</h2><p>è¿½åŠ çš„å†…å®¹</p>'
+  --content '<h2></h2><p></p>'
 ```
 
 ```bash
-# å¤åˆ¶å¤šä¸ªå—ï¼ˆæŒ‰é¡ºåºæ’å…¥ï¼šanchor â†’ a â†’ b â†’ cï¼‰
+# anchor  a  b  c
 lark-cli docs +update --doc "<doc_id>" --command block_copy_insert_after \
-  --block-id "é”šç‚¹ block_id" \
+  --block-id " block_id" \
   --src-block-ids "block_a,block_b,block_c"
 ```
 
 ```bash
-# ç§»åŠ¨åˆ°é¡µé¢æœ«å°¾
+# 
 lark-cli docs +update --doc "<doc_id>" --command block_move_after \
-  --block-id "-1è¡¨ç¤ºæœ«å°¾ï¼Œpage_idè¡¨ç¤ºå¼€å¤´ï¼Œblk" \
+  --block-id "-1page_idblk" \
   --src-block-ids "block_a,block_b"
 ```
 
@@ -2796,27 +2796,27 @@ Use `drive +inspect` first to resolve a Mindnote or wiki URL to the actual Mindn
 Examples:
 
 ```bash
-# ç”¨æˆ·ç»™äº† Mindnote URLï¼Œæˆ–ç»™äº†å¯èƒ½åŒ…ç€ Mindnote çš„ Wiki URL
+#  Mindnote URL Mindnote  Wiki URL
 lark-cli drive +inspect --url "<mindnote_or_wiki_url>"
 ```
 
 ```bash
-# å…ˆçœ‹å‘½ä»¤å¸®åŠ©
+# 
 lark-cli mindnotes nodes list --help
 lark-cli mindnotes nodes create --help
 
-# è¯»å–èŠ‚ç‚¹åˆ—è¡¨
+# 
 lark-cli mindnotes nodes list --mindnote-id "<mindnote_token>"
 
-# åˆ›å»ºå­èŠ‚ç‚¹
+# 
 lark-cli mindnotes nodes create \
   --mindnote-id "<mindnote_token>" \
-  --data '{"client_token":"<client_token>","nodes":[{"parent_id":"node_parent123","texts":[{"element_type":"text","text":{"content":"å­èŠ‚ç‚¹å†…å®¹"}}],"highlight":"yellow","finish":false}]}'
+  --data '{"client_token":"<client_token>","nodes":[{"parent_id":"node_parent123","texts":[{"element_type":"text","text":{"content":""}}],"highlight":"yellow","finish":false}]}'
 
-# æ›´æ–°å·²æœ‰èŠ‚ç‚¹
+# 
 lark-cli mindnotes nodes create \
   --mindnote-id "<mindnote_token>" \
-  --data '{"client_token":"<client_token>","nodes":[{"node_id":"node_existing123","texts":[{"element_type":"text","text":{"content":"æ›´æ–°åŽçš„èŠ‚ç‚¹å†…å®¹"}}],"highlight":"blue","finish":true}]}'
+  --data '{"client_token":"<client_token>","nodes":[{"node_id":"node_existing123","texts":[{"element_type":"text","text":{"content":""}}],"highlight":"blue","finish":true}]}'
 ```
 
 ## Reference: `lark-doc-whiteboard.md`
@@ -2920,7 +2920,7 @@ Do not use it for:
 ## First-Step Rules
 
 - Always read `lark-shared/SKILL.md` first.
-- â€œCloud spaceâ€, â€œDriveâ€, â€œcloud storageâ€, â€œmy spaceâ€, and similar terms usually refer to the same product area.
+- Cloud space, Drive, cloud storage, my space, and similar terms usually refer to the same product area.
 
 Critical routing rules:
 
@@ -3015,50 +3015,50 @@ Capabilities:
 
 - keyword search by `--query`
 - filter by owner-like creator semantics, original creator, editor, commenter, opener, creation time, file types, folders, spaces, chats, and sharers
-- one-click â€œmineâ€ and â€œcreated by meâ€ shortcuts based on the current user open_id
-- natural-language friendly mapping for phrases such as â€œrecently edited by meâ€ or â€œfiles I opened last weekâ€
+- one-click mine and created by me shortcuts based on the current user open_id
+- natural-language friendly mapping for phrases such as recently edited by me or files I opened last week
 
 Key rules:
 
 - `--query` is optional; use empty query plus filters for listing/statistics tasks.
 - Query length is capped at 30 Unicode code points.
-- For â€œall files / all docs / statisticsâ€ requests, paginate through all pages and de-duplicate rather than trusting the `total` field.
+- For all files / all docs / statistics requests, paginate through all pages and de-duplicate rather than trusting the `total` field.
 - Folder-scope and space-scope filters are mutually exclusive.
-- `--mine` corresponds to owner semantics, not â€œoriginal creatorâ€.
-- Relative month/year shortcuts like `1m` and `1y` are fixed 30-day / 365-day spans, not calendar boundaries. For calendar periods like â€œlast monthâ€, compute absolute date boundaries.
+- `--mine` corresponds to owner semantics, not original creator.
+- Relative month/year shortcuts like `1m` and `1y` are fixed 30-day / 365-day spans, not calendar boundaries. For calendar periods like last month, compute absolute date boundaries.
 - `open_time` has a server-side 90-day per-request limit; the CLI auto-slices larger windows and emits notices. Paginate within a slice before moving to the next slice.
 
 Examples:
 
 ```bash
-# çº¯å…³é”®è¯æœç´¢
-lark-cli drive +search --query "å­£åº¦æ€»ç»“"
+# 
+lark-cli drive +search --query ""
 
-# ä½¿ç”¨æœåŠ¡ç«¯ query é«˜çº§è¯­æ³•
-lark-cli drive +search --query 'intitle:æ–¹æ¡ˆ'
-lark-cli drive +search --query '"å­£åº¦ æ€»ç»“"'
-lark-cli drive +search --query 'æ–¹æ¡ˆ OR è‰ç¨¿'
-lark-cli drive +search --query 'æ–¹æ¡ˆ -è‰ç¨¿'
+#  query 
+lark-cli drive +search --query 'intitle:'
+lark-cli drive +search --query '" "'
+lark-cli drive +search --query ' OR '
+lark-cli drive +search --query ' -'
 
-# åªæœæŸä¸ªæ–‡ä»¶å¤¹ä¸‹çš„æ–‡æ¡£
-lark-cli drive +search --query æ–¹æ¡ˆ --folder-tokens fld_123456
+# 
+lark-cli drive +search --query  --folder-tokens fld_123456
 
-# åªæœæŸä¸ªçŸ¥è¯†ç©ºé—´ä¸‹çš„ Wiki
-lark-cli drive +search --query ç ”å‘è§„èŒƒ --space-ids space_1234567890fedcba
+#  Wiki
+lark-cli drive +search --query  --space-ids space_1234567890fedcba
 
-# æŒ‡å®šç¾¤å†…åˆ†äº«è¿‡çš„æ–‡æ¡£
-lark-cli drive +search --query æ–¹æ¡ˆ --chat-ids oc_1234567890abcdef
+# 
+lark-cli drive +search --query  --chat-ids oc_1234567890abcdef
 
-# åªæœæ ‡é¢˜ / åªæœè¯„è®º
-lark-cli drive +search --query å‘¨æŠ¥ --only-title
-lark-cli drive +search --query å»¶æœŸåŽŸå›  --only-comment
+#  / 
+lark-cli drive +search --query  --only-title
+lark-cli drive +search --query  --only-comment
 
-# äººç±»å¯è¯»æ ¼å¼
+# 
 lark-cli drive +search --query OKR --format pretty
 
-# ç¿»é¡µï¼ˆ--format json å…ˆæ‹¿ page_tokenï¼‰
-lark-cli drive +search --query æ–¹æ¡ˆ --format json
-lark-cli drive +search --query æ–¹æ¡ˆ --page-token '<PAGE_TOKEN>'
+# --format json  page_token
+lark-cli drive +search --query  --format json
+lark-cli drive +search --query  --page-token '<PAGE_TOKEN>'
 ```
 
 ## Reference: `lark-drive-upload.md`
@@ -3076,22 +3076,22 @@ Key rules:
 Examples:
 
 ```bash
-# ä¸Šä¼ åˆ° Drive æ–‡ä»¶å¤¹
+#  Drive 
 lark-cli drive +upload --file ./report.pdf --folder-token fldbc_xxx
 
-# ä¸Šä¼ åˆ° wiki èŠ‚ç‚¹
+#  wiki 
 lark-cli drive +upload --file ./report.pdf --wiki-token wikcn_xxx
 
-# ä¸æŒ‡å®šç›®æ ‡æ—¶ï¼Œä¸Šä¼ åˆ°è°ƒç”¨è€…çš„ Drive æ ¹ç›®å½•
+#  Drive 
 lark-cli drive +upload --file ./report.pdf
 
-# è‡ªå®šä¹‰ä¸Šä¼ åŽçš„æ–‡ä»¶å
-lark-cli drive +upload --file ./report.pdf --name "å­£åº¦æ€»ç»“.pdf"
+# 
+lark-cli drive +upload --file ./report.pdf --name ".pdf"
 
-# è¦†ç›–å·²å­˜åœ¨æ–‡ä»¶ï¼ˆåŽŸåœ°è¦†ç›–ï¼Œä¿ç•™ file_tokenï¼‰
+#  file_token
 lark-cli drive +upload --file ./report.pdf --file-token boxcn_existing_file
 
-# åŽŸç”Ÿå‘½ä»¤ï¼ˆé«˜çº§/åˆ†ç‰‡ä¸Šä¼ ï¼‰ï¼šé¢„ä¸Šä¼  + å®Œæˆä¸Šä¼ 
+# / + 
 lark-cli drive files upload_prepare --data '{
   "file_name": "report.pdf",
   "parent_type": "explorer",
@@ -3104,7 +3104,7 @@ lark-cli drive files upload_finish --data '{
   "block_num": 1
 }'
 
-# æŸ¥çœ‹å®Œæ•´å‚æ•°å®šä¹‰
+# 
 lark-cli schema drive.files.upload_prepare
 ```
 
@@ -3126,44 +3126,44 @@ Rules:
 Examples:
 
 ```bash
-# å¯¼å…¥ Word ä¸ºæ–°ç‰ˆæ–‡æ¡£ (docx)
+#  Word  (docx)
 lark-cli drive +import --file ./report.docx --type docx
 lark-cli drive +import --file ./legacy.doc --type docx
 
-# å¯¼å…¥ Markdown ä¸ºæ–°ç‰ˆæ–‡æ¡£ (docx)
+#  Markdown  (docx)
 lark-cli drive +import --file ./README.md --type docx
 
-# å¯¼å…¥çº¯æ–‡æœ¬ä¸ºæ–°ç‰ˆæ–‡æ¡£ (docx)
+#  (docx)
 lark-cli drive +import --file ./notes.txt --type docx
 
-# å¯¼å…¥ HTML ä¸ºæ–°ç‰ˆæ–‡æ¡£ (docx)
+#  HTML  (docx)
 lark-cli drive +import --file ./page.html --type docx
 
-# å¯¼å…¥ Excel ä¸ºç”µå­è¡¨æ ¼ (sheet)
+#  Excel  (sheet)
 lark-cli drive +import --file ./data.xlsx --type sheet
 
-# å¯¼å…¥ Excel 97-2003 (.xls) ä¸ºç”µå­è¡¨æ ¼ (sheet)
+#  Excel 97-2003 (.xls)  (sheet)
 lark-cli drive +import --file ./legacy.xls --type sheet
 
-# å¯¼å…¥ CSV ä¸ºç”µå­è¡¨æ ¼ (sheet)
+#  CSV  (sheet)
 lark-cli drive +import --file ./data.csv --type sheet
 
-# å¯¼å…¥ Excel ä¸ºå¤šç»´è¡¨æ ¼ / Base (bitable)
-lark-cli drive +import --file ./crm.xlsx --type bitable --name "å®¢æˆ·å°è´¦"
+#  Excel  / Base (bitable)
+lark-cli drive +import --file ./crm.xlsx --type bitable --name ""
 
-# å¯¼å…¥ .base å¿«ç…§ä¸ºå¤šç»´è¡¨æ ¼ / Base (bitable)ï¼ˆæ–‡ä»¶ä¸èƒ½è¶…è¿‡ 20MBï¼‰
-lark-cli drive +import --file ./snapshot.base --type bitable --name "å¿«ç…§è¿˜åŽŸ"
+#  .base  / Base (bitable) 20MB
+lark-cli drive +import --file ./snapshot.base --type bitable --name ""
 
-# å¯¼å…¥ PPTX ä¸ºé£žä¹¦å¹»ç¯ç‰‡ (slides)ï¼ˆæ–‡ä»¶ä¸èƒ½è¶…è¿‡ 500MBï¼‰
-lark-cli drive +import --file ./deck.pptx --type slides --name "é¡¹ç›®æ±‡æŠ¥"
+#  PPTX  (slides) 500MB
+lark-cli drive +import --file ./deck.pptx --type slides --name ""
 
-# å¯¼å…¥åˆ°æŒ‡å®šæ–‡ä»¶å¤¹ï¼Œå¹¶æŒ‡å®šå¯¼å…¥åŽçš„æ–‡ä»¶å
-lark-cli drive +import --file ./data.csv --type bitable --folder-token <FOLDER_TOKEN> --name "å¯¼å…¥æ•°æ®è¡¨"
+# 
+lark-cli drive +import --file ./data.csv --type bitable --folder-token <FOLDER_TOKEN> --name ""
 
-# å¯¼å…¥æ•°æ®åˆ°å·²æœ‰çš„å¤šç»´è¡¨æ ¼ï¼ˆä¸æ–°å»ºï¼Œæ•°æ®æŒ‚è½½åˆ°ç›®æ ‡å¤šç»´è¡¨æ ¼ä¸­ï¼‰
+# 
 lark-cli drive +import --file ./data.xlsx --type bitable --target-token <BASE_TOKEN>
 
-# é¢„è§ˆåº•å±‚è°ƒç”¨é“¾ï¼ˆä¸Šä¼  -> åˆ›å»ºä»»åŠ¡ -> è½®è¯¢ï¼‰
+#  ->  -> 
 lark-cli drive +import --file ./README.md --type docx --dry-run
 ```
 
@@ -3185,63 +3185,63 @@ Rules:
 Examples:
 
 ```bash
-# æŽ¨èï¼šç›´æŽ¥ä¼  URLï¼ŒCLI è‡ªåŠ¨è§£æžç±»åž‹å’Œ token
+#  URLCLI  token
 lark-cli drive +export \
   --url "https://example.feishu.cn/docx/<DOCX_TOKEN>" \
   --file-extension pdf
 
-# Wiki URL ä¹ŸæŽ¨èç›´æŽ¥ä¼ ï¼ŒCLI ä¼šå…ˆè§£æžåˆ°åº•å±‚ obj_token/obj_type
+# Wiki URL CLI  obj_token/obj_type
 lark-cli drive +export \
   --url "https://example.feishu.cn/wiki/<WIKI_NODE_TOKEN>" \
   --file-extension pdf
 
-# åªæœ‰è£¸ Wiki node token æ—¶ï¼Œæ˜¾å¼ä¼  --doc-type wikiï¼Œè®© CLI å…ˆè§£æžåˆ°åº•å±‚æ–‡æ¡£ç±»åž‹
+#  Wiki node token  --doc-type wiki CLI 
 lark-cli drive +export \
   --token "<WIKI_NODE_TOKEN>" \
   --doc-type wiki \
   --file-extension pdf
 
-# å¯¼å‡ºæ–°ç‰ˆæ–‡æ¡£ä¸º pdfï¼Œé»˜è®¤ä¿å­˜åˆ°å½“å‰ç›®å½•
+#  pdf
 lark-cli drive +export \
   --token "<DOCX_TOKEN>" \
   --doc-type docx \
   --file-extension pdf
 
-# å¯¼å‡ºæ—§ç‰ˆæ–‡æ¡£ä¸º docx
+#  docx
 lark-cli drive +export \
   --token "<DOC_TOKEN>" \
   --doc-type doc \
   --file-extension docx
 
-# å¯¼å‡º docx ä¸º markdownï¼ˆLark-flavored Markdownï¼‰
-# æ³¨æ„ï¼šmarkdown åªæ”¯æŒ docx
+#  docx  markdownLark-flavored Markdown
+# markdown  docx
 lark-cli drive +export \
   --token "<DOCX_TOKEN>" \
   --doc-type docx \
   --file-extension markdown
 
-# å¯¼å‡ºç”µå­è¡¨æ ¼ä¸º xlsx
+#  xlsx
 lark-cli drive +export \
   --token "<SHEET_TOKEN>" \
   --doc-type sheet \
   --file-extension xlsx \
   --output-dir ./exports
 
-# å¯¼å‡ºå¹»ç¯ç‰‡ä¸º pptx
+#  pptx
 lark-cli drive +export \
   --token "<SLIDES_TOKEN>" \
   --doc-type slides \
   --file-extension pptx \
   --output-dir ./exports
 
-# å¯¼å‡ºå¹»ç¯ç‰‡ä¸º pdf
+#  pdf
 lark-cli drive +export \
   --token "<SLIDES_TOKEN>" \
   --doc-type slides \
   --file-extension pdf \
   --output-dir ./exports
 
-# æŒ‡å®šæœ¬åœ°æ–‡ä»¶åï¼ˆä¼šæŒ‰å¯¼å‡ºæ ¼å¼è‡ªåŠ¨è¡¥æ‰©å±•åï¼‰
+# 
 lark-cli drive +export \
   --token "<DOCX_TOKEN>" \
   --doc-type docx \
@@ -3249,7 +3249,7 @@ lark-cli drive +export \
   --file-name "weekly-report.pdf" \
   --output-dir ./exports
 
-# å¯¼å‡ºç”µå­è¡¨æ ¼æˆ–å¤šç»´è¡¨æ ¼ä¸º csv æ—¶ï¼Œå¿…é¡»ä¼  sub_id
+#  csv  sub_id
 lark-cli drive +export \
   --token "<SHEET_OR_BITABLE_TOKEN>" \
   --doc-type "<sheet|bitable>" \
@@ -3257,14 +3257,14 @@ lark-cli drive +export \
   --sub-id "<SUB_ID>" \
   --output-dir ./exports
 
-# å¯¼å‡ºå¤šç»´è¡¨æ ¼ä¸º .base å¿«ç…§ï¼ˆåªæ”¯æŒ bitableï¼‰
+#  .base  bitable
 lark-cli drive +export \
   --token "<BITABLE_TOKEN>" \
   --doc-type bitable \
   --file-extension base \
   --output-dir ./exports
 
-# å¯¼å‡ºå¤šç»´è¡¨æ ¼ç»“æž„ä¸º .base å¿«ç…§ï¼ˆä»…å¯¼å‡ºè¡¨ç»“æž„ï¼Œä¸å¯¼å‡ºè®°å½•æ•°æ®ï¼‰
+#  .base 
 lark-cli drive +export \
   --token "<BITABLE_TOKEN>" \
   --doc-type bitable \
@@ -3272,7 +3272,7 @@ lark-cli drive +export \
   --only-schema \
   --output-dir ./exports
 
-# å…è®¸è¦†ç›–å·²å­˜åœ¨æ–‡ä»¶
+# 
 lark-cli drive +export \
   --token "<DOCX_TOKEN>" \
   --doc-type docx \
@@ -3287,16 +3287,16 @@ lark-cli drive +export \
 Examples:
 
 ```bash
-# æ£€è§†ä¸€ä¸ª docx URL
+#  docx URL
 lark-cli drive +inspect --url 'https://xxx.feishu.cn/docx/doxcnXXX'
 
-# æ£€è§†ä¸€ä¸ª wiki URLï¼ˆè‡ªåŠ¨è§£åŒ…åˆ°åº•å±‚æ–‡æ¡£ï¼‰
+#  wiki URL
 lark-cli drive +inspect --url 'https://xxx.feishu.cn/wiki/wikcnXXX'
 
-# bare token éœ€è¦æŒ‡å®š --type
+# bare token  --type
 lark-cli drive +inspect --url doxcnXXX --type docx
 
-# æ ¼å¼åŒ–è¾“å‡º
+# 
 lark-cli drive +inspect --url 'https://xxx.feishu.cn/base/bascnXXX' --format pretty
 ```
 
@@ -3321,7 +3321,7 @@ Error-code handling:
 
 For `91011` and `91012`, provide the document URL and tell the user they must open the document and request a security exemption or downgrade.
 
-To authorize the current app/bot itself as a collaborator, fetch the botâ€™s `open_id` through the bot info endpoint, then create a permission member for that `openid`.
+To authorize the current app/bot itself as a collaborator, fetch the bots `open_id` through the bot info endpoint, then create a permission member for that `openid`.
 
 ## References: other Drive references
 
@@ -3380,10 +3380,10 @@ Do not use it for:
 Regex escaping matters. Example:
 
 ```bash
-# BAD: æœªè½¬ä¹‰æ­£åˆ™ç‰¹æ®Šå­—ç¬¦ï¼Œå¯èƒ½åŒ¹é…åˆ°é”™è¯¯ä½ç½®
+# BAD: 
 lark-cli markdown +patch --file-token boxcnxxxx --regex --pattern "version (1.0)" --content "version (2.0)"
 
-# GOOD: æ˜¾å¼è½¬ä¹‰æ‹¬å·å’Œç‚¹å·
+# GOOD: 
 lark-cli markdown +patch --file-token boxcnxxxx --regex --pattern "version \\(1\\.0\\)" --content "version (2.0)"
 ```
 
@@ -3402,47 +3402,47 @@ Use `markdown +create` to create a native Markdown file in a Drive folder or und
 Examples:
 
 ```bash
-# ç›´æŽ¥ç”¨è¡Œå†…å†…å®¹åˆ›å»º
+# 
 lark-cli markdown +create \
   --name README.md \
   --content '# Hello'
 
-# ä»Žæœ¬åœ° .md æ–‡ä»¶åˆ›å»º
+#  .md 
 lark-cli markdown +create \
   --file ./README.md
 
-# ä»Žæœ¬åœ°æ–‡ä»¶è¯»å–å†…å®¹ï¼Œä½†èµ° --content
+#  --content
 lark-cli markdown +create \
   --name README.md \
   --content @./README.md
 
-# ä»Ž stdin è¯»å–å†…å®¹
+#  stdin 
 printf '# Hello\n\nfrom stdin\n' | \
   lark-cli markdown +create \
     --name README.md \
     --content -
 
-# åˆ›å»ºåˆ°æŒ‡å®šæ–‡ä»¶å¤¹
+# 
 lark-cli markdown +create \
   --folder-token fldcn_xxx \
   --file ./README.md
 
-# åˆ›å»ºåˆ°æŒ‡å®šæ–‡ä»¶å¤¹ï¼ˆå¯ç›´æŽ¥ä¼  Drive folder URLï¼‰
+#  Drive folder URL
 lark-cli markdown +create \
   --folder-token "https://feishu.cn/drive/folder/fldcn_xxx" \
   --file ./README.md
 
-# åˆ›å»ºåˆ°æŒ‡å®š wiki èŠ‚ç‚¹
+#  wiki 
 lark-cli markdown +create \
   --wiki-token wikcn_xxx \
   --file ./README.md
 
-# åˆ›å»ºåˆ°æŒ‡å®š wiki èŠ‚ç‚¹ï¼ˆå¯ç›´æŽ¥ä¼  wiki URLï¼‰
+#  wiki  wiki URL
 lark-cli markdown +create \
   --wiki-token "https://feishu.cn/wiki/wikcn_xxx" \
   --file ./README.md
 
-# é¢„è§ˆåº•å±‚è¯·æ±‚
+# 
 lark-cli markdown +create \
   --name README.md \
   --content '# Hello' \
@@ -3468,34 +3468,34 @@ Use `markdown +overwrite` to fully replace an existing native Markdown file and 
 Examples:
 
 ```bash
-# ç”¨è¡Œå†…å†…å®¹è¦†ç›–
+# 
 lark-cli markdown +overwrite \
   --file-token boxcnxxxx \
   --content '# Updated'
 
-# ç”¨æœ¬åœ° .md æ–‡ä»¶è¦†ç›–
+#  .md 
 lark-cli markdown +overwrite \
   --file-token boxcnxxxx \
   --file ./README.md
 
-# è¦†ç›–å†…å®¹æ—¶é¡ºä¾¿æ˜¾å¼æŒ‡å®šæ–°æ–‡ä»¶å
+# 
 lark-cli markdown +overwrite \
   --file-token boxcnxxxx \
   --name NEW-README.md \
   --content '# Updated'
 
-# ç”¨ --content ä»Žæœ¬åœ°æ–‡ä»¶è¯»å–
+#  --content 
 lark-cli markdown +overwrite \
   --file-token boxcnxxxx \
   --content @./README.md
 
-# ç”¨ stdin è¦†ç›–
+#  stdin 
 printf '# Updated\n' | \
   lark-cli markdown +overwrite \
     --file-token boxcnxxxx \
     --content -
 
-# é¢„è§ˆåº•å±‚è¯·æ±‚
+# 
 lark-cli markdown +overwrite \
   --file-token boxcnxxxx \
   --content '# Updated' \
@@ -3511,46 +3511,46 @@ Use `markdown +patch` for localized literal or RE2 regex replacement against the
 Examples:
 
 ```bash
-# å­—é¢æ›¿æ¢
+# 
 lark-cli markdown +patch \
   --file-token boxcnxxxx \
   --pattern 'hello markdown' \
   --content 'hello patched'
 
-# æ­£åˆ™æ›¿æ¢ï¼ˆRE2ï¼‰
+# RE2
 lark-cli markdown +patch \
   --file-token boxcnxxxx \
   --regex \
   --pattern 'hello (.+)' \
   --content 'hi $1'
 
-# æ­£åˆ™ pattern å«ç‰¹æ®Šå­—ç¬¦æ—¶è¦æ˜¾å¼è½¬ä¹‰
+#  pattern 
 lark-cli markdown +patch \
   --file-token boxcnxxxx \
   --regex \
   --pattern 'version \\(1\\.0\\)' \
   --content 'version (2.0)'
 
-# åˆ é™¤åŒ¹é…å†…å®¹
+# 
 lark-cli markdown +patch \
   --file-token boxcnxxxx \
   --pattern ' debug' \
   --content ''
 
-# --pattern / --content ä¹Ÿæ”¯æŒ @file
+# --pattern / --content  @file
 lark-cli markdown +patch \
   --file-token boxcnxxxx \
   --pattern @./pattern.txt \
   --content @./replacement.md
 
-# ä»Ž stdin è¯»å– replacement
+#  stdin  replacement
 printf 'hi patched\n' | \
   lark-cli markdown +patch \
     --file-token boxcnxxxx \
     --pattern 'hello markdown' \
     --content -
 
-# é¢„è§ˆåº•å±‚ç¼–æŽ’
+# 
 lark-cli markdown +patch \
   --file-token boxcnxxxx \
   --pattern 'hello markdown' \
@@ -3572,30 +3572,30 @@ Use `markdown +diff` to compare:
 Examples:
 
 ```bash
-# æ¯”è¾ƒä¸¤ä¸ªè¿œç«¯ç‰ˆæœ¬
+# 
 lark-cli markdown +diff \
   --file-token boxcnxxxx \
   --from-version 7633658129540910621 \
   --to-version 7633658129540910628
 
-# æ¯”è¾ƒåŽ†å²ç‰ˆæœ¬ä¸Žè¿œç«¯æœ€æ–°ç‰ˆæœ¬
+# 
 lark-cli markdown +diff \
   --file-token boxcnxxxx \
   --from-version 7633658129540910621
 
-# æ¯”è¾ƒè¿œç«¯æœ€æ–°ç‰ˆæœ¬ä¸Žæœ¬åœ°è‰ç¨¿
+# 
 lark-cli markdown +diff \
   --file-token boxcnxxxx \
   --file ./draft.md \
   --format pretty
 
-# æ¯”è¾ƒæŒ‡å®šè¿œç«¯ç‰ˆæœ¬ä¸Žæœ¬åœ°è‰ç¨¿
+# 
 lark-cli markdown +diff \
   --file-token boxcnxxxx \
   --from-version 7633658129540910621 \
   --file ./draft.md
 
-# é¢„è§ˆåº•å±‚è¯·æ±‚
+# 
 lark-cli markdown +diff \
   --file-token boxcnxxxx \
   --from-version 7633658129540910621 \
@@ -3671,26 +3671,26 @@ Rules:
 Examples:
 
 ```bash
-# åˆ›å»ºç©ºç™½ PPT
-lark-cli slides +create --title "é¡¹ç›®æ±‡æŠ¥"
+#  PPT
+lark-cli slides +create --title ""
 
-# åˆ›å»º PPT + æ·»åŠ  slide é¡µé¢
-lark-cli slides +create --title "é¡¹ç›®æ±‡æŠ¥" --slides '[
-  "<slide xmlns=\"http://www.larkoffice.com/sml/2.0\"><data><shape type=\"text\" topLeftX=\"80\" topLeftY=\"80\" width=\"800\" height=\"120\"><content textType=\"title\"><p>å°é¢</p></content></shape></data></slide>",
-  "<slide xmlns=\"http://www.larkoffice.com/sml/2.0\"><data><shape type=\"text\" topLeftX=\"80\" topLeftY=\"80\" width=\"800\" height=\"120\"><content textType=\"title\"><p>ç¬¬äºŒé¡µ</p></content></shape></data></slide>"
+#  PPT +  slide 
+lark-cli slides +create --title "" --slides '[
+  "<slide xmlns=\"http://www.larkoffice.com/sml/2.0\"><data><shape type=\"text\" topLeftX=\"80\" topLeftY=\"80\" width=\"800\" height=\"120\"><content textType=\"title\"><p></p></content></shape></data></slide>",
+  "<slide xmlns=\"http://www.larkoffice.com/sml/2.0\"><data><shape type=\"text\" topLeftX=\"80\" topLeftY=\"80\" width=\"800\" height=\"120\"><content textType=\"title\"><p></p></content></shape></data></slide>"
 ]'
 
-# ä»¥åº”ç”¨èº«ä»½åˆ›å»ºï¼ˆè‡ªåŠ¨æŽˆæƒå½“å‰ç”¨æˆ·ï¼‰
-lark-cli slides +create --title "é¡¹ç›®æ±‡æŠ¥" --as bot
+# 
+lark-cli slides +create --title "" --as bot
 
-# é¢„è§ˆï¼ˆä¸æ‰§è¡Œï¼‰
-lark-cli slides +create --title "é¡¹ç›®æ±‡æŠ¥" --slides '[...]' --dry-run
+# 
+lark-cli slides +create --title "" --slides '[...]' --dry-run
 ```
 
 Using raw files:
 
 ```bash
-lark-cli slides +create --as user --title "é¡¹ç›®æ±‡æŠ¥" \
+lark-cli slides +create --as user --title "" \
   --slides "$(jq -n \
     --rawfile s1 .lark-slides/plan/project/slide-01.xml \
     --rawfile s2 .lark-slides/plan/project/slide-02.xml \
@@ -3699,7 +3699,7 @@ lark-cli slides +create --as user --title "é¡¹ç›®æ±‡æŠ¥" \
 
 Local image placeholder support:
 
-- inside `+create --slides`, `<img src="@./relative/path.png" .../>` means â€œupload this local file and replace `src` with the returned `file_token`â€
+- inside `+create --slides`, `<img src="@./relative/path.png" .../>` means upload this local file and replace `src` with the returned `file_token`
 - path must be relative and inside CWD
 - external `http(s)` image URLs are not allowed
 - duplicate paths are uploaded only once
@@ -3729,17 +3729,17 @@ Example:
 PID="xml_presentation_id_here"
 SID="slide_id_here"
 
-# 1. è¯»åŽŸé¡µï¼Œä»Ž XML é‡ŒæŒ‘å‡ºè¦æ”¹çš„å—çš„ 3 ä½ short idï¼ˆå¦‚ bUn / babï¼‰
+# 1.  XML  3  short id bUn / bab
 lark-cli slides xml_presentation.slide get --as user \
   --params "{\"xml_presentation_id\":\"$PID\",\"slide_id\":\"$SID\"}"
 
-# 2. ç”¨ +replace-slide ç›´æŽ¥æ”¹é‚£ä¸ªå—ï¼ˆä¸éœ€è¦æ¬åŽŸ XMLï¼‰
+# 2.  +replace-slide  XML
 lark-cli slides +replace-slide --as user \
   --presentation "$PID" --slide-id "$SID" \
-  --parts '[{"action":"block_replace","block_id":"bUn","replacement":"<shape type=\"text\" topLeftX=\"80\" topLeftY=\"80\" width=\"800\" height=\"120\"><content textType=\"title\"><p>æ–°æ ‡é¢˜</p></content></shape>"}]'
+  --parts '[{"action":"block_replace","block_id":"bUn","replacement":"<shape type=\"text\" topLeftX=\"80\" topLeftY=\"80\" width=\"800\" height=\"120\"><content textType=\"title\"><p></p></content></shape>"}]'
 ```
 
-`revision_id` defaults to `-1` for â€œlatestâ€; explicit version pins are only needed when you intentionally base the write on a particular revision.
+`revision_id` defaults to `-1` for latest; explicit version pins are only needed when you intentionally base the write on a particular revision.
 
 Batch `parts` are atomic: if any part fails, the batch does not apply.
 
@@ -3922,7 +3922,7 @@ Do not use it for:
 - Read `lark-shared/SKILL.md` first.
 - Prefer explicit `--as user` because wiki spaces and nodes are usually user-owned resources.
 - Use `--as bot` only when the user explicitly requests bot/app perspective.
-- Department-member add with `--as bot` is explicitly unsupported; do not â€œtry and seeâ€. Stop and explain the limitation.
+- Department-member add with `--as bot` is explicitly unsupported; do not try and see. Stop and explain the limitation.
 
 ## Quick Decision Rules
 
@@ -3931,7 +3931,7 @@ Do not use it for:
 - Deleting a space when only a name or URL is given requires first resolving the true `space_id`, listing candidates if necessary, and always asking the user to choose explicitly before deletion.
 - Creating a new wiki node should prefer `wiki +node-create`.
 - Listing nodes requires a numeric `space_id`; do not pass a URL/title/token directly as `--space-id`.
-- â€œMy document library / personal knowledge baseâ€ maps to the wiki personal library, not Drive root.
+- My document library / personal knowledge base maps to the wiki personal library, not Drive root.
 
 ## Shortcuts
 
@@ -3999,7 +3999,7 @@ Recursive traversal requires repeated `+node-list` calls for nodes with `has_chi
 
 ## Reference: `lark-wiki-node-get.md`
 
-Use `+node-get` as the â€œwhat am I about to touch?â€ step before copy/move/delete.
+Use `+node-get` as the what am I about to touch? step before copy/move/delete.
 
 It accepts a `node_token`, `obj_token`, or a Lark URL and resolves the node metadata, including `space_id`, `node_token`, `obj_token`, `obj_type`, parent node, title, owner, and times.
 
@@ -4086,7 +4086,7 @@ There are three distinct development paths:
 ### Development-path decision rules
 
 - Static presentation, single-page demo, PPT-like page, or no backend state: use `app_type=html`.
-- Login, database, persistence, multi-user collaboration, CRUD, registrations, voting, standups, OKR tools, or generic â€œsystem/tool/platformâ€: use `app_type=full_stack`.
+- Login, database, persistence, multi-user collaboration, CRUD, registrations, voting, standups, OKR tools, or generic system/tool/platform: use `app_type=full_stack`.
 - If the user wants to write code locally, pull source, or use a local IDE/code agent: choose local full-stack.
 - If the user wants Miaoda AI to generate or iterate the application and does not want to touch code: choose cloud session development.
 - If the user has not stated who should write the code, ask first. Do not silently default to local or cloud before asking.
@@ -4094,7 +4094,7 @@ There are three distinct development paths:
 
 ### High-impact action policy
 
-Treat deployment, release creation, scope restriction, irreversible database actions, token resets, and webhook URL resets as high-impact. If the user has explicitly pre-authorized â€œjust do it end-to-end,â€ you may continue without stopping at every intermediate step, except for hard safety boundaries:
+Treat deployment, release creation, scope restriction, irreversible database actions, token resets, and webhook URL resets as high-impact. If the user has explicitly pre-authorized just do it end-to-end, you may continue without stopping at every intermediate step, except for hard safety boundaries:
 
 - destructive or irreversible DB operations must still be previewed first;
 - HTML publish over size limits must stop immediately and be reported;
@@ -4102,7 +4102,7 @@ Treat deployment, release creation, scope restriction, irreversible database act
 
 ### Runtime access and publishing guardrails
 
-- â€œFinishedâ€ does not mean â€œpublished.â€ A completed cloud session and `is_published=true` are not proof that the newest content is online.
+- Finished does not mean published. A completed cloud session and `is_published=true` are not proof that the newest content is online.
 - Development-state link: `https://miaoda.feishu.cn/app/{app_id}`. This is for editing/managing the app, not for public sharing.
 - Published link sources:
   - HTML app: `+html-publish` returns `data.url`.
@@ -4197,9 +4197,9 @@ Agent rules:
 - Confirm target users/departments/chats before execution.
 - If the backend says the app must be published first before visibility can be changed, do not auto-publish. Explain that and ask whether to publish now.
 - If the user gives names instead of IDs, resolve them first:
-  - person â†’ `lark-cli contact +search-user --query <name>`
-  - chat â†’ `lark-cli im +chat-search --query <chat name>`
-  - department â†’ contact directory flow
+  - person  `lark-cli contact +search-user --query <name>`
+  - chat  `lark-cli im +chat-search --query <chat name>`
+  - department  contact directory flow
 
 ### Automation Triggers: `lark-apps-automation.md`
 
@@ -4211,22 +4211,22 @@ All automation commands require `--as user`.
 
 Use this skill, not `lark-event` or `lark-openapi-explorer`, when the user is configuring app-level automation such as:
 
-- scheduled jobs or periodic syncs â†’ `+automation-create --trigger-type cron`
-- trigger on data-table record changes â†’ `+automation-create --trigger-type record-change`
-- external callbacks / HTTP trigger â†’ `+automation-create --trigger-type webhook`
-- auto-run after approval events â†’ `+automation-create --trigger-type feishu-approval`
-- list current triggers â†’ `+automation-list`
-- pause/disable a trigger â†’ `+automation-disable`
-- rotate webhook URL â†’ `+automation-update --reset-url --app-env <preview|runtime>`
-- rotate webhook bearer token â†’ `+automation-update --reset-token`
+- scheduled jobs or periodic syncs  `+automation-create --trigger-type cron`
+- trigger on data-table record changes  `+automation-create --trigger-type record-change`
+- external callbacks / HTTP trigger  `+automation-create --trigger-type webhook`
+- auto-run after approval events  `+automation-create --trigger-type feishu-approval`
+- list current triggers  `+automation-list`
+- pause/disable a trigger  `+automation-disable`
+- rotate webhook URL  `+automation-update --reset-url --app-env <preview|runtime>`
+- rotate webhook bearer token  `+automation-update --reset-token`
 
 Boundary:
 
 - `lark-event` is for consuming real-time event streams, not configuring Miaoda triggers.
 
-#### Response style for â€œhow do I configure this?â€
+#### Response style for how do I configure this?
 
-First show the command template and the parameters you inferred from the userâ€™s request, then ask for the missing required or optional fields. Do not immediately jump into a chain of clarification questions without first showing the mapping.
+First show the command template and the parameters you inferred from the users request, then ask for the missing required or optional fields. Do not immediately jump into a chain of clarification questions without first showing the mapping.
 
 #### Command family
 
@@ -4326,13 +4326,13 @@ New triggers are created in `disabled` state. Do not auto-enable them in the sam
 
 #### Common issues
 
-- duplicate trigger name â†’ rename or add suffix
-- cron too frequent or malformed â†’ must be five fields, at least 30-minute cadence
+- duplicate trigger name  rename or add suffix
+- cron too frequent or malformed  must be five fields, at least 30-minute cadence
 - missing `--app-env` when resetting webhook URL
-- changing trigger type â†’ not supported; disable old trigger and create a new one
-- trigger enabled but not firing â†’ confirm the app has actually been published
-- token leaked â†’ use `--reset-token`, not disable-token
-- URL leaked â†’ use `--reset-url`
+- changing trigger type  not supported; disable old trigger and create a new one
+- trigger enabled but not firing  confirm the app has actually been published
+- token leaked  use `--reset-token`, not disable-token
+- URL leaked  use `--reset-url`
 
 ### Cloud Session Development: `lark-apps-cloud-dev.md`
 
@@ -4340,9 +4340,9 @@ Use this when the user explicitly wants Miaoda AI to generate or iterate an app 
 
 Key model:
 
-- **app** â†’ created by `+create`, usually `app_type=full_stack`
-- **session** â†’ conversation context under an app, created by `+session-create`
-- **turn** â†’ one user message and the agentâ€™s resulting generation/iteration work, initiated by `+chat`
+- **app**  created by `+create`, usually `app_type=full_stack`
+- **session**  conversation context under an app, created by `+session-create`
+- **turn**  one user message and the agents resulting generation/iteration work, initiated by `+chat`
 
 All session/chat commands use `--as user`.
 
@@ -4362,8 +4362,8 @@ Important `+session-get` fields:
 
 Polling rules:
 
-- incremental modifications: poll every 5â€“10 seconds unless `next_poll_after_ms` is present
-- initial generation for uninitialized apps: poll every 60â€“120 seconds unless `next_poll_after_ms` is present
+- incremental modifications: poll every 510 seconds unless `next_poll_after_ms` is present
+- initial generation for uninitialized apps: poll every 60120 seconds unless `next_poll_after_ms` is present
 - `running` / `streaming` / `building` means keep polling
 - `failed` or `cancelled`: report the error/hint; do not silently retry
 
@@ -4377,29 +4377,29 @@ Real-time turn content:
 Typical flow:
 
 ```bash
-# 1) å»º appï¼Œæ‹¿ app_idï¼ˆäº‘ç«¯ç”Ÿæˆèµ° full_stackï¼‰
-lark-cli apps +create --name "å¾…åŠžåº”ç”¨" --app-type full_stack \
-  --description "æ”¯æŒæ–°å¢žã€å®Œæˆã€ç­›é€‰å¾…åŠž"
+# 1)  app app_id full_stack
+lark-cli apps +create --name "" --app-type full_stack \
+  --description ""
 
-# 2) åœ¨è¯¥ app ä¸‹å»º sessionï¼Œæ‹¿ session_id
+# 2)  app  session session_id
 lark-cli apps +session-create --app-id app_xxx
 
-# 3) å‘æ¶ˆæ¯å‘èµ·ä¸€è½®ï¼ˆå¼‚æ­¥å…¥é˜Ÿï¼Œç«‹å³è¿”å›žï¼Œæ—  turn_idï¼‰
-lark-cli apps +chat --app-id app_xxx --session-id sess_xxx --message "åšä¸€ä¸ªå¾…åŠžæ¸…å•é¡µé¢"
+# 3)  turn_id
+lark-cli apps +chat --app-id app_xxx --session-id sess_xxx --message ""
 
-# 4) è½®è¯¢æœ¬è½®çŠ¶æ€ï¼›å®ŒæˆåŽä»Ž latest_turn.messages è¯»å–ç»“æžœ
+# 4)  latest_turn.messages 
 lark-cli apps +session-get --app-id app_xxx --session-id sess_xxx
 
-# æ‰¾è¯¥ app å·²æœ‰çš„ä¼šè¯ï¼ˆç»­èŠ/ä¸ç¡®å®š session æ—¶ç”¨ï¼‰
+#  app / session 
 lark-cli apps +session-list --app-id app_xxx
 ```
 
 Important boundaries:
 
 - completed generation is not proof of deployment
-- for a first-time uninitialized app, a single turn can take 20â€“50 minutes
+- for a first-time uninitialized app, a single turn can take 2050 minutes
 - for an already initialized app, edits are usually minute-scale
-- if the user only said â€œmake Xâ€ and clearly chose cloud generation, you can create a generic `full_stack` app and pass the request through without blocking on too many clarifications
+- if the user only said make X and clearly chose cloud generation, you can create a generic `full_stack` app and pass the request through without blocking on too many clarifications
 
 ### App Creation: `lark-apps-create.md`
 
@@ -4408,10 +4408,10 @@ Create the app asset and obtain `app_id`.
 Examples:
 
 ```bash
-lark-cli apps +create --name "å®¢æˆ·è°ƒç ”é—®å·" --app-type html
+lark-cli apps +create --name "" --app-type html
 
-lark-cli apps +create --name "å®¡æ‰¹ç³»ç»Ÿ" --app-type full_stack \
-  --description "éƒ¨é—¨å®¡æ‰¹ç³»ç»Ÿï¼Œæ”¯æŒç™»å½•ã€æäº¤ç”³è¯·ã€å¤šçº§å®¡æ‰¹"
+lark-cli apps +create --name "" --app-type full_stack \
+  --description ""
 
 lark-cli apps +create --name "Demo" --app-type html --dry-run
 ```
@@ -4453,7 +4453,7 @@ Use `+db-execute` separately for ad hoc SQL.
 - if omitted, backend auto-selects: multi-environment apps default to `dev`; single-environment apps default to `online`
 - passing `--environment dev` on a single-environment app errors safely
 - `--env` is removed; always use `--environment`
-- `+db-env-diff` and `+db-env-migrate` are inherently devâ†’online and do not take `--environment`
+- `+db-env-diff` and `+db-env-migrate` are inherently devonline and do not take `--environment`
 
 #### File path rules
 
@@ -4514,7 +4514,7 @@ lark-cli apps +db-data-import --app-id app_xxx --table orders --file ./orders.cs
 Rules:
 
 - export format is determined by output extension: `.csv`, `.json`, `.sql`
-- `--limit` is a guardrail, not â€œexport the first N rowsâ€; tables larger than the limit are rejected
+- `--limit` is a guardrail, not export the first N rows; tables larger than the limit are rejected
 - total export result larger than 1 MB is rejected
 - import/export share limits: max 5000 rows and max 1 MB per file
 
@@ -4579,7 +4579,7 @@ Examples:
 ```bash
 lark-cli apps +db-execute --app-id app_xxx --environment dev --sql "select * from orders limit 5" --yes
 lark-cli apps +db-execute --app-id app_xxx --environment dev --file ./migration.sql --dry-run
-# ç»å¯¹è·¯å¾„æ–‡ä»¶ / cwd ä¸å›ºå®šï¼šç» stdin ä¼ å…¥
+#  / cwd  stdin 
 lark-cli apps +db-execute --app-id app_xxx --environment dev --sql - --yes < /Users/.../migrations/0001_init.sql
 ```
 
@@ -4595,10 +4595,10 @@ Rules:
 
 Output contract:
 
-- single SELECT â†’ `data` is a row array
-- single DML â†’ `data = {command, rows_affected}`
-- single DDL â†’ `data = {command}`
-- multi-statement â†’ `data` is an array of per-statement result objects
+- single SELECT  `data` is a row array
+- single DML  `data = {command, rows_affected}`
+- single DDL  `data = {command}`
+- multi-statement  `data` is an array of per-statement result objects
 - on failure, the error hint explains whether earlier statements were already committed or whether a transaction rolled back the whole batch
 
 Agent rules:
@@ -4642,7 +4642,7 @@ Rules:
 - `+env-list` defaults to dev and hides values unless `--include-values` is explicit
 - do not display real values in public logs or routine chat output
 - dev `+env-set` does not need `--yes`
-- online `+env-set` requires explicit confirmation and `--yes`; if the user already clearly said â€œconfirm/execute directlyâ€ in the same turn, you may proceed
+- online `+env-set` requires explicit confirmation and `--yes`; if the user already clearly said confirm/execute directly in the same turn, you may proceed
 - `+env-delete` is high-risk and follows the explicit confirmation protocol
 
 #### `apps +env-pull`
@@ -4739,7 +4739,7 @@ Use as a locator and release-state snapshot tool.
 Examples:
 
 ```bash
-lark-cli apps +list --keyword "å®¡æ‰¹"
+lark-cli apps +list --keyword ""
 lark-cli apps +list --ownership mine --app-type full_stack
 lark-cli apps +list --page-token "<cursor>"
 ```
@@ -4758,9 +4758,9 @@ This updates only metadata such as app name and description.
 Examples:
 
 ```bash
-lark-cli apps +update --app-id app_xxx --name "å®¡æ‰¹ç³»ç»Ÿ"
-lark-cli apps +update --app-id app_xxx --description "ç”¨äºŽéƒ¨é—¨å®¡æ‰¹æµè½¬"
-lark-cli apps +update --app-id app_xxx --name "å®¡æ‰¹ç³»ç»Ÿ" --description "ç”¨äºŽéƒ¨é—¨å®¡æ‰¹æµè½¬" --dry-run
+lark-cli apps +update --app-id app_xxx --name ""
+lark-cli apps +update --app-id app_xxx --description ""
+lark-cli apps +update --app-id app_xxx --name "" --description "" --dry-run
 ```
 
 Rules:
@@ -4811,7 +4811,7 @@ Rules:
 - optional: `--dir`; default is `./<app-id>`
 - fixed working branch: `sprint/default`
 - if the target directory already contains the same initialized app, clone/scaffold are skipped but env pull still runs
-- if the directory exists and conflicts, pick a non-conflicting directory only when the user clearly pre-authorized â€œjust do itâ€; otherwise ask
+- if the directory exists and conflicts, pick a non-conflicting directory only when the user clearly pre-authorized just do it; otherwise ask
 
 ### HTML Publish: `lark-apps-html-publish.md`
 
@@ -4831,9 +4831,9 @@ Rules:
 - entry must be `index.html`
 - `--allow-sensitive` bypasses secret-file scanning and should be used only with explicit user intent
 - hard size limits:
-  - single `.html` file â‰¤ 10 MB
-  - tar.gz package â‰¤ 20 MB
-  - uncompressed candidates â‰¤ 200 MB
+  - single `.html` file  10 MB
+  - tar.gz package  20 MB
+  - uncompressed candidates  200 MB
 
 Output:
 
@@ -4851,26 +4851,26 @@ Use this when the user wants to develop the app locally.
 
 #### New app flow
 
-`+create(full_stack)` â†’ `+init` (or `+git-credential-init` + `git clone`) â†’ read repository plugin guide â†’ `npm install && npm run dev` â†’ optional DB debugging â†’ `git add` / `git commit` / `git push origin sprint/default` â†’ `+release-create` â†’ `+release-get`
+`+create(full_stack)`  `+init` (or `+git-credential-init` + `git clone`)  read repository plugin guide  `npm install && npm run dev`  optional DB debugging  `git add` / `git commit` / `git push origin sprint/default`  `+release-create`  `+release-get`
 
 Example:
 
 ```bash
-# æ–°å»º full_stack åº”ç”¨
-lark-cli apps +create --name "å®¡æ‰¹ç³»ç»Ÿ" --app-type full_stack \
-  --description "æ”¯æŒç™»å½•ã€æäº¤ç”³è¯·ã€å¤šçº§å®¡æ‰¹ã€çŠ¶æ€æŸ¥è¯¢"
+#  full_stack 
+lark-cli apps +create --name "" --app-type full_stack \
+  --description ""
 
-# åˆå§‹åŒ–æœ¬åœ°ä»“åº“ï¼ˆ--dir å–å€¼è§ä¸‹æ–¹â€œé¢†åŸŸè§„åˆ™â€ï¼Œå‹¿ç…§æŠ„æ­¤å¤„ç¤ºä¾‹å€¼ï¼‰
+# --dir 
 lark-cli apps +init --app-id app_xxx --dir ./approval-app
 
-# è¿›å…¥ä»“åº“åŽæŒ‰é¡¹ç›®è„šæ‰‹æž¶å¯åŠ¨
+# 
 cd ./approval-app
 npm install
 npm run dev
 
-# å¼€å‘å®ŒæˆåŽï¼šæäº¤æœ¬æ¬¡æ”¹åŠ¨ -> git push origin sprint/default -> +release-createã€‚
-# +release-create éƒ¨ç½²çš„æ˜¯è¿œç«¯ sprint/default ä¸Šå·² push çš„ä»£ç ï¼Œä¸æ˜¯æœ¬åœ°å·¥ä½œåŒºâ€”â€”æ²¡ commit + push çš„æ”¹åŠ¨ä¸ä¼šè¿›å…¥å‘å¸ƒã€‚
-git add <æœ¬æ¬¡å¼€å‘çš„æ–‡ä»¶>          # æäº¤ç²’åº¦è§ä¸‹æ–¹â€œæ”¹å®Œä»£ç åŽéƒ¨ç½²ä¸Šçº¿â€
+#  -> git push origin sprint/default -> +release-create
+# +release-create  sprint/default  push  commit + push 
+git add <>          # 
 git commit -m "feat: ..."
 git push origin sprint/default
 lark-cli apps +release-create --app-id app_xxx
@@ -4970,18 +4970,18 @@ High-risk operations:
 
 ### Plugin Management: `lark-apps-plugin-install.md`, `lark-apps-plugin-list.md`, `lark-apps-plugin-uninstall.md`
 
-These are **local project commands**. They read the current directoryâ€™s `package.json` and do **not** accept `--app-id`.
+These are **local project commands**. They read the current directorys `package.json` and do **not** accept `--app-id`.
 
 #### Install
 
 ```bash
-# å®‰è£…æœ€æ–°ç‰ˆ
+# 
 lark-cli apps +plugin-install --name <plugin-key>
 
-# å®‰è£…æŒ‡å®šç‰ˆæœ¬
+# 
 lark-cli apps +plugin-install --name <plugin-key> --version 1.0.0
 
-# æ‰¹é‡å®‰è£…å·²å£°æ˜Žçš„æ‰€æœ‰æ’ä»¶
+# 
 lark-cli apps +plugin-install
 ```
 
@@ -5082,12 +5082,12 @@ Rules:
 
 Use this skill for Feishu Base / Bitable: tables, fields, records, views, formulas, lookups, forms, dashboards, workflows, advanced permissions, and roles.
 
-Route here when the user mentions Base / å¤šç»´è¡¨æ ¼ / bitable or gives a `/base/` link.
+Route here when the user mentions Base /  / bitable or gives a `/base/` link.
 
 Do not use it for:
 
-- auth/scope/identity setup alone â†’ `lark-shared`
-- importing local Excel/CSV/`.base` into Base â†’ `lark-drive +import --type bitable`
+- auth/scope/identity setup alone  `lark-shared`
+- importing local Excel/CSV/`.base` into Base  `lark-drive +import --type bitable`
 
 ### Base token and resource identification
 
@@ -5095,9 +5095,9 @@ Before any Base operation, resolve `base_token` and all needed IDs (`table_id`, 
 
 Resolution strategy:
 
-- URL or share link â†’ `lark-cli base +url-resolve --url "<url>" --as user`
-- title / keyword â†’ `lark-cli base +title-resolve --title "<keyword>" --as user`
-- embedded document tags â†’ extract `token`, `table-id`, `view-id` directly
+- URL or share link  `lark-cli base +url-resolve --url "<url>" --as user`
+- title / keyword  `lark-cli base +title-resolve --title "<keyword>" --as user`
+- embedded document tags  extract `token`, `table-id`, `view-id` directly
 - if the user is not creating a new Base and the target is still ambiguous, ask which Base they mean
 
 ### Core routing
@@ -5133,17 +5133,17 @@ Hard rules:
 
 - Do not answer global questions from one default `+record-list --limit N` page.
 - Local `jq` / shell / code processing is only acceptable for small result sets; above 200 rows, do filtering, sorting, and aggregation server-side.
-- â€œHighestâ€, â€œlowestâ€, â€œlatestâ€, â€œearliestâ€, â€œTop/Bottom Nâ€, â€œtotalâ€, â€œallâ€, â€œanomaliesâ€, etc. must be computed inside Base cloud query service.
+- Highest, lowest, latest, earliest, Top/Bottom N, total, all, anomalies, etc. must be computed inside Base cloud query service.
 - Final answers must use human-readable business values, not internal IDs, unless the user explicitly asks for IDs.
 
 Routing matrix:
 
-- preview a few records â†’ `+record-list`
-- known `record_id` â†’ `+record-get`
-- keyword search in display text â†’ `+record-search`
-- structured record filtering/sorting â†’ `+record-list --filter-json/--sort-json`
-- aggregation/grouping/Top N â†’ `+data-query`
-- multi-table / relationship questions â†’ use link/business-key hop-by-hop lookup, then resolve to readable fields
+- preview a few records  `+record-list`
+- known `record_id`  `+record-get`
+- keyword search in display text  `+record-search`
+- structured record filtering/sorting  `+record-list --filter-json/--sort-json`
+- aggregation/grouping/Top N  `+data-query`
+- multi-table / relationship questions  use link/business-key hop-by-hop lookup, then resolve to readable fields
 
 #### `lark-base-data-query-guide.md` and `lark-base-data-query.md`
 
@@ -5172,11 +5172,11 @@ DSL rules:
 
 Field/aggregation applicability:
 
-- `sum`, `avg` â†’ numeric fields
-- `min`, `max` â†’ numeric or datetime
-- `count` â†’ non-empty values
-- `count_all` â†’ row count
-- `distinct_count` â†’ distinct value count
+- `sum`, `avg`  numeric fields
+- `min`, `max`  numeric or datetime
+- `count`  non-empty values
+- `count_all`  row count
+- `distinct_count`  distinct value count
 
 Filter DSL uses `type: 1`, `conjunction`, and `conditions`, where each condition is `{field_name, operator, value}`.
 
@@ -5215,13 +5215,13 @@ Examples:
 lark-cli base +field-create \
   --base-token <base_token> \
   --table-id <table_id> \
-  --json '{"name":"é¢„ç®—","type":"number","style":{"type":"plain","precision":2}}'
+  --json '{"name":"","type":"number","style":{"type":"plain","precision":2}}'
 
 lark-cli base +field-update \
   --base-token <base_token> \
   --table-id <table_id> \
   --field-id <field_id> \
-  --json '{"name":"çŠ¶æ€","type":"select","multiple":false,"options":[{"name":"Todo","hue":"Blue","lightness":"Lighter"},{"name":"Doing","hue":"Orange","lightness":"Light"},{"name":"Done","hue":"Green","lightness":"Light"}]}' \
+  --json '{"name":"","type":"select","multiple":false,"options":[{"name":"Todo","hue":"Blue","lightness":"Lighter"},{"name":"Doing","hue":"Orange","lightness":"Light"},{"name":"Done","hue":"Green","lightness":"Light"}]}' \
   --yes
 ```
 
@@ -5304,15 +5304,15 @@ Top-level rules:
 
 CellValue highlights:
 
-- text/phone/url â†’ string
-- number â†’ JSON number
-- single select â†’ option name string
-- multi-select â†’ array of option names
-- datetime â†’ stable string format `YYYY-MM-DD HH:mm:ss`
-- checkbox â†’ boolean
-- user/group_chat â†’ array of `{id}` objects
-- link â†’ array of `{id}` record references
-- location â†’ `{lng, lat}`
+- text/phone/url  string
+- number  JSON number
+- single select  option name string
+- multi-select  array of option names
+- datetime  stable string format `YYYY-MM-DD HH:mm:ss`
+- checkbox  boolean
+- user/group_chat  array of `{id}` objects
+- link  array of `{id}` record references
+- location  `{lng, lat}`
 - attachment is **not** written as a normal CellValue; it uses dedicated upload/remove/download attachment commands
 
 Readonly fields:
@@ -5330,19 +5330,19 @@ Use:
 - `+record-upsert` for create or patch-by-record-id
 - `+record-batch-create` for bulk inserts
 - `+record-batch-update` for applying one patch to many record IDs
-- `+record-history-list` for one recordâ€™s history
+- `+record-history-list` for one records history
 
 Examples:
 
 ```bash
 lark-cli base +record-upsert --base-token <base_token> --table-id <table_id> \
-  --json '{"é¡¹ç›®åç§°":"Apollo","çŠ¶æ€":"è¿›è¡Œä¸­"}'
+  --json '{"":"Apollo","":""}'
 
 lark-cli base +record-batch-create --base-token <base_token> --table-id <table_id> \
-  --json '{"fields":["æ ‡é¢˜","çŠ¶æ€"],"rows":[["ä»»åŠ¡ A","Open"],["ä»»åŠ¡ B","Done"]]}'
+  --json '{"fields":["",""],"rows":[[" A","Open"],[" B","Done"]]}'
 
 lark-cli base +record-batch-update --base-token <base_token> --table-id <table_id> \
-  --json '{"record_id_list":["<record_id>"],"patch":{"çŠ¶æ€":"å®Œæˆ"}}'
+  --json '{"record_id_list":["<record_id>"],"patch":{"":""}}'
 
 lark-cli base +record-history-list \
   --base-token <base_token> \
@@ -5403,9 +5403,9 @@ Top-level shape:
 {
   "logic": "and",
   "conditions": [
-    ["çŠ¶æ€", "intersects", ["Doing"]],
-    ["è´Ÿè´£äºº", "intersects", [{ "id": "ou_xxx" }]],
-    ["æˆªæ­¢æ—¶é—´", "empty"]
+    ["", "intersects", ["Doing"]],
+    ["", "intersects", [{ "id": "ou_xxx" }]],
+    ["", "empty"]
   ]
 }
 ```
@@ -5436,12 +5436,12 @@ lark-cli base +form-detail --share-token <share_token> --format pretty
 
 lark-cli base +form-submit \
   --share-token <share_token> \
-  --json '{"fields":{"å§“å":"å¼ ä¸‰","è¯„åˆ†":5}}'
+  --json '{"fields":{"":"","":5}}'
 
 lark-cli base +form-submit \
   --share-token <share_token> \
   --base-token <base_token> \
-  --json '{"fields":{"å§“å":"å¼ ä¸‰"},"attachments":{"é™„ä»¶":["./report.pdf"]}}'
+  --json '{"fields":{"":""},"attachments":{"":["./report.pdf"]}}'
 ```
 
 Rules:
@@ -5468,11 +5468,11 @@ Core step categories:
 
 Common workflow patterns included in the guide:
 
-- add-record trigger â†’ Lark message
-- timer â†’ find records â†’ loop â†’ message
+- add-record trigger  Lark message
+- timer  find records  loop  message
 - conditional branch with `IfElseBranch`
 - multi-way classification with `SwitchBranch`
-- button trigger â†’ external HTTP API â†’ write sync log
+- button trigger  external HTTP API  write sync log
 
 Schema essentials:
 
@@ -5544,13 +5544,13 @@ If the user wants to search cloud-space spreadsheet files by name/keyword, route
 
 Object key flags:
 
-- sheet â†’ `--sheet-id`
-- chart â†’ `--chart-id`
-- pivot â†’ `--pivot-table-id`
-- conditional-format rule â†’ `--rule-id`
-- filter view â†’ `--view-id`
-- sparkline group â†’ `--group-id`
-- floating image â†’ `--float-image-id`
+- sheet  `--sheet-id`
+- chart  `--chart-id`
+- pivot  `--pivot-table-id`
+- conditional-format rule  `--rule-id`
+- filter view  `--view-id`
+- sparkline group  `--group-id`
+- floating image  `--float-image-id`
 
 ### Global spreadsheet editing rules
 
@@ -5600,7 +5600,7 @@ Key principles:
 - Use `ARRAYFORMULA` for array-style expansion when no native array function is already driving array semantics.
 - If a native array function such as `FILTER`, `XLOOKUP`, `MAP`, etc. already drives the formula, array semantics propagate automatically through outer scalar operations.
 - Absolute references with `$` must be decided deliberately before fill-down/fill-right.
-- Formula strings must use Feishuâ€™s range syntax, not CLI range syntax.
+- Formula strings must use Feishus range syntax, not CLI range syntax.
 - High-risk functions: `INDEX`, `OFFSET`, `COLUMN`, `ROW`, `MATCH` often need explicit array treatment.
 - Multi-range / higher-dimensional results must be explicitly flattened or stacked with `VSTACK`, `HSTACK`, `TOCOL`, `TOROW`, or reduced with `REDUCE`.
 - Use correct date-difference functions (`DAYS`, `DATEDIF`, or direct subtraction), never `DAY(end-start)`.
@@ -5633,9 +5633,9 @@ Key returned fields:
 
 Required closure policy:
 
-- `success` â†’ pass
-- `partial` â†’ shrink range or split by sheet and continue scanning; do not treat as done
-- `errors_found` â†’ fix compile/runtime issues and rerun until `success`
+- `success`  pass
+- `partial`  shrink range or split by sheet and continue scanning; do not treat as done
+- `errors_found`  fix compile/runtime issues and rerun until `success`
 
 ### Reading spreadsheet data
 
@@ -5707,18 +5707,18 @@ Use for rich writes: values, formulas, cell styles, notes, rich text, embedded c
 Rules:
 
 - `--cells` must be a 2D matrix whose dimensions exactly match `--range`
-- `{}` inside the matrix means â€œleave this cell unchangedâ€, which is safe for existing cells but unsafe as a shortcut for new rows when you actually need borders/styles there
+- `{}` inside the matrix means leave this cell unchanged, which is safe for existing cells but unsafe as a shortcut for new rows when you actually need borders/styles there
 - `--copy-to-range` is the preferred way to expand a formula or style template
 
 Examples:
 
 ```bash
-# çº¯å€¼ï¼ˆæ•°ç»„å½¢æ€ï¼‰ï¼›é»˜è®¤å³è¦†ç›–éžç©º cellï¼Œæ— éœ€æ˜¾å¼ä¼  --allow-overwrite
+#  cell --allow-overwrite
 lark-cli sheets +cells-set --url "https://example.feishu.cn/sheets/shtXXX" \
   --sheet-name "Sheet1" --range "A1:B2" \
   --cells '[[{"value":"name"},{"value":"score"}],[{"value":"alice"},{"value":95}]]'
 
-# å¯Œ cellï¼ˆå…¬å¼ + æ ·å¼ï¼Œcells æ˜¯äºŒç»´çŸ©é˜µæ¯å…ƒç´ ä¸€ä¸ª cell schemaï¼‰
+#  cell + cells  cell schema
 lark-cli sheets +cells-set --spreadsheet-token shtXXX --sheet-id "$SID" \
   --range "C2:C10" --cells @rich-cells.json
 ```
@@ -5747,19 +5747,19 @@ Use for plain CSV text placement or formula text with RFC 4180 escaping.
 Examples:
 
 ```bash
-# å†…è” CSV
+#  CSV
 lark-cli sheets +csv-put --url "https://example.feishu.cn/sheets/shtXXX" \
   --sheet-name "Sheet1" --start-cell "A1" \
   --csv $'name,score\nalice,95\nbob,87'
 
-# ä»Žæ–‡ä»¶
+# 
 lark-cli sheets +csv-put --spreadsheet-token shtXXX --sheet-id "$SID" \
   --start-cell "A1" --csv @data.csv
 ```
 
 Critical rules:
 
-- `+csv-put` writes values as text-oriented CSV input; if a columnâ€™s true meaning is numeric/date and must remain typed, use `+table-put` or `+cells-set` with numeric values plus `number_format`
+- `+csv-put` writes values as text-oriented CSV input; if a columns true meaning is numeric/date and must remain typed, use `+table-put` or `+cells-set` with numeric values plus `number_format`
 - CSV formulas that contain commas or quotes must be RFC-4180 escaped correctly
 - `+csv-put` is not suitable for writing literal text that starts with `=`; that will be parsed as a formula
 
@@ -5818,7 +5818,7 @@ Before any structure edit:
 
 Important semantics:
 
-- insertion position is â€œbefore this row/columnâ€
+- insertion position is before this row/column
 - row numbers are 1-based in user-facing flags
 - column positions use letters like `C`
 - `+dim-move` requires source and target to be of the same dimension kind (row-to-row or col-to-col)
@@ -5886,7 +5886,7 @@ Critical rule:
 
 #### `lark-sheets-filter.md`
 
-Use real filter objects for â€œfilter / only show / only keep Xâ€, not destructive row deletion or copy-out.
+Use real filter objects for filter / only show / only keep X, not destructive row deletion or copy-out.
 
 Validation before replacement-style filtering:
 
@@ -5896,7 +5896,7 @@ Validation before replacement-style filtering:
 
 #### `lark-sheets-filter-view.md`
 
-A filter view is an independent saved filter configuration local to a view state, not the same as the sheetâ€™s one shared filter object.
+A filter view is an independent saved filter configuration local to a view state, not the same as the sheets one shared filter object.
 
 Use it when the user wants to save or maintain multiple independent filtered views.
 
@@ -5908,10 +5908,10 @@ Use real chart objects, not pasted static images.
 
 Map user intent to chart type:
 
-- share/proportion â†’ pie or percentage-stacked chart
-- comparison â†’ column or bar
-- trend â†’ line or area
-- relationship/distribution â†’ scatter
+- share/proportion  pie or percentage-stacked chart
+- comparison  column or bar
+- trend  line or area
+- relationship/distribution  scatter
 
 Important chart rules:
 
@@ -5977,7 +5977,7 @@ Rules:
 - `start_revision` is the baseline
 - `end_revision` defaults to latest
 - max revision span per request is 20
-- review `changesets[].actions` to verify whether the realized edits match the userâ€™s requested edits
+- review `changesets[].actions` to verify whether the realized edits match the users requested edits
 
 ---
 
@@ -6009,9 +6009,9 @@ Prefer shortcuts where available:
 
 ### Core entity model
 
-- **Cycle**: time container for a userâ€™s OKR set
-- **Objective**: the â€œOâ€
-- **KeyResult**: the â€œKRâ€ under an objective
+- **Cycle**: time container for a users OKR set
+- **Objective**: the O
+- **KeyResult**: the KR under an objective
 - **Indicator**: quantifiable metric attached to an objective or KR
 - **Progress**: narrative progress record with optional percent/status
 - **Alignment**: objective-to-objective alignment relationship
@@ -6034,7 +6034,7 @@ Use `simple` unless exact formatting, image blocks, or document links are needed
 
 #### `lark-okr-cycle-list.md`
 
-List a userâ€™s OKR cycles, optionally filtered by time range.
+List a users OKR cycles, optionally filtered by time range.
 
 Examples:
 
@@ -6083,7 +6083,7 @@ Important OKR semantics preserved from the source:
 - cycle periods are understood by their month/year span, even if stored as timestamps
 - cycle status values include default/normal/invalid/hidden
 - objective and KR scores are in `[0,1]`
-- progress percent may exceed 0â€“100 in special business cases
+- progress percent may exceed 0100 in special business cases
 - indicator unit types distinguish public and custom units
 
 ### ContentBlock and rich-text conventions
@@ -6118,7 +6118,7 @@ Key conversion rules:
 
 #### `lark-okr-patch.md`
 
-Patch an Objective or KRâ€™s `content`, `notes`, `score`, and `deadline`.
+Patch an Objective or KRs `content`, `notes`, `score`, and `deadline`.
 
 Examples:
 
@@ -6126,7 +6126,7 @@ Examples:
 lark-cli okr +patch \
   --level objective \
   --target-id 1234567890123456789 \
-  --content '{"text":"æ›´æ–°åŽçš„ç›®æ ‡å†…å®¹","mention":["ou_123"]}'
+  --content '{"text":"","mention":["ou_123"]}'
 
 lark-cli okr +patch \
   --level key-result \
@@ -6137,8 +6137,8 @@ lark-cli okr +patch \
   --level objective \
   --target-id 1234567890123456789 \
   --style richtext \
-  --content '{"blocks":[{"block_element_type":"paragraph","paragraph":{"elements":[{"paragraph_element_type":"textRun","text_run":{"text":"æ›´æ–°åŽçš„ç›®æ ‡å†…å®¹"}}]}}]}' \
-  --notes '{"blocks":[{"block_element_type":"paragraph","paragraph":{"elements":[{"paragraph_element_type":"textRun","text_run":{"text":"æ›´æ–°åŽçš„å¤‡æ³¨"}}]}}]}' \
+  --content '{"blocks":[{"block_element_type":"paragraph","paragraph":{"elements":[{"paragraph_element_type":"textRun","text_run":{"text":""}}]}}]}' \
+  --notes '{"blocks":[{"block_element_type":"paragraph","paragraph":{"elements":[{"paragraph_element_type":"textRun","text_run":{"text":""}}]}}]}' \
   --score 0.5 \
   --deadline 1735776000000
 ```
@@ -6147,7 +6147,7 @@ Rules:
 
 - at least one of content/notes/score/deadline must be supplied
 - `notes` applies only to objectives
-- score must be 0â€“1 with at most one decimal place
+- score must be 01 with at most one decimal place
 - input style is strictly validated by `--style`
 - `simple` style input does not support docs/images
 - if `score` triggers `1001001`, the tenant may have score features disabled; remove score and confirm the tenant feature state with the user
@@ -6163,18 +6163,18 @@ lark-cli okr +batch-create \
   --cycle-id 7000000000000000001 \
   --input '[
     {
-      "text": "æå‡äº§å“ç”¨æˆ·ä½“éªŒ",
+      "text": "",
       "mention": ["ou_xxxxxxxx"],
       "krs": [
-        {"text": "é¡µé¢åŠ è½½é€Ÿåº¦æå‡ 50%", "mention": ["ou_yyyyyyyy"]},
-        {"text": "ç”¨æˆ·æ»¡æ„åº¦è¾¾åˆ° 4.8 åˆ†"}
+        {"text": " 50%", "mention": ["ou_yyyyyyyy"]},
+        {"text": " 4.8 "}
       ]
     },
     {
-      "text": "æ‹“å±•æ–°å¸‚åœºä»½é¢",
+      "text": "",
       "krs": [
-        {"text": "æ–°å¢ž 10 ä¸ªåŸŽå¸‚è¦†ç›–"},
-        {"text": "å¸‚åœºä»½é¢æå‡è‡³ 25%"}
+        {"text": " 10 "},
+        {"text": " 25%"}
       ]
     }
   ]' \
@@ -6340,12 +6340,12 @@ Create:
 
 ```bash
 lark-cli okr +progress-create \
-  --content '{"text":"æœ¬å‘¨å®Œæˆäº†æ ¸å¿ƒæ¨¡å—å¼€å‘","mention":["ou_123"]}' \
+  --content '{"text":"","mention":["ou_123"]}' \
   --target-id 1234567890123456789 \
   --target-type objective
 
 lark-cli okr +progress-create \
-  --content '{"blocks":[{"block_element_type":"paragraph","paragraph":{"elements":[{"paragraph_element_type":"textRun","text_run":{"text":"æŒ‡æ ‡å·²è¾¾åˆ° 80%"}}]}}]}' \
+  --content '{"blocks":[{"block_element_type":"paragraph","paragraph":{"elements":[{"paragraph_element_type":"textRun","text_run":{"text":" 80%"}}]}}]}' \
   --style richtext \
   --target-id 2345678901234567891 \
   --target-type key_result \
@@ -6358,7 +6358,7 @@ Update:
 ```bash
 lark-cli okr +progress-update \
   --progress-id 1234567890123456789 \
-  --content '{"text":"æ›´æ–°åŽçš„è¿›å±•å†…å®¹","mention":["ou_123"]}'
+  --content '{"text":"","mention":["ou_123"]}'
 ```
 
 Delete:
@@ -6399,7 +6399,7 @@ The returned `file_token` is then used in a `ContentGallery` block inside a prog
 
 ## Skill Overview
 
-Use this only when an existing `lark-*` skill or already-registered `lark-cli` command cannot satisfy the userâ€™s request.
+Use this only when an existing `lark-*` skill or already-registered `lark-cli` command cannot satisfy the users request.
 
 It is a disciplined process for discovering raw Feishu/Lark OpenAPI endpoints from the official Markdown documentation tree and then calling them via `lark-cli api`.
 
@@ -6485,10 +6485,10 @@ Use this when the user wants to package Feishu API operations into a reusable `l
 ## Core CLI capability model
 
 ```bash
-lark-cli <service> <resource> <method>          # å·²æ³¨å†Œ API
-lark-cli <service> +<verb>                      # Shortcutï¼ˆé«˜çº§å°è£…ï¼‰
-lark-cli api <METHOD> <path> [--data/--params]  # ä»»æ„é£žä¹¦ OpenAPI
-lark-cli schema <service.resource.method>       # æŸ¥å‚æ•°å®šä¹‰
+lark-cli <service> <resource> <method>          #  API
+lark-cli <service> +<verb>                      # Shortcut
+lark-cli api <METHOD> <path> [--data/--params]  #  OpenAPI
+lark-cli schema <service.resource.method>       # 
 ```
 
 Priority order:
@@ -6500,13 +6500,13 @@ Priority order:
 ## API research workflow
 
 ```bash
-# 1. æŸ¥çœ‹å·²æœ‰çš„ API èµ„æºå’Œ Shortcut
+# 1.  API  Shortcut
 lark-cli <service> --help
 
-# 2. æŸ¥å‚æ•°å®šä¹‰
+# 2. 
 lark-cli schema <service.resource.method>
 
-# 3. æœªæ³¨å†Œçš„ APIï¼Œç”¨ api ç›´æŽ¥è°ƒç”¨
+# 3.  API api 
 lark-cli api GET /open-apis/vc/v1/rooms --params '{"page_size":"50"}'
 lark-cli api POST /open-apis/vc/v1/rooms/search --data '{"query":"5F"}'
 ```
@@ -6521,38 +6521,38 @@ Place the file at `skills/lark-<name>/SKILL.md`:
 ---
 name: lark-<name>
 version: 1.0.0
-description: "<åŠŸèƒ½æè¿°>ã€‚å½“ç”¨æˆ·éœ€è¦<è§¦å‘åœºæ™¯>æ—¶ä½¿ç”¨ã€‚"
+description: "<><>"
 metadata:
   requires:
     bins: ["lark-cli"]
 ---
 
 
-# <æ ‡é¢˜>
+# <>
 
-> **å‰ç½®æ¡ä»¶ï¼š** å…ˆé˜…è¯» [`../lark-shared/SKILL.md`](../lark-shared/SKILL.md)ã€‚
+> ****  [`../lark-shared/SKILL.md`](../lark-shared/SKILL.md)
 
-## å‘½ä»¤
+## 
 
 \```bash
-# å•æ­¥æ“ä½œ
+# 
 lark-cli api POST /open-apis/xxx --data '{...}'
 
-# å¤šæ­¥ç¼–æŽ’ï¼šè¯´æ˜Žæ­¥éª¤é—´æ•°æ®ä¼ é€’
-# Step 1: ...ï¼ˆè®°å½•è¿”å›žçš„ xxx_idï¼‰
-# Step 2: ä½¿ç”¨ Step 1 çš„ xxx_id
+# 
+# Step 1: ... xxx_id
+# Step 2:  Step 1  xxx_id
 \```
 
-## æƒé™
+## 
 
-| æ“ä½œ | æ‰€éœ€ scope |
+|  |  scope |
 |------|-----------|
 | xxx | `scope:name` |
 ```
 
 ## Design principles
 
-- the `description` controls triggerability; include functional keywords and a clear â€œuse when...â€ sentence
+- the `description` controls triggerability; include functional keywords and a clear use when... sentence
 - document required scopes and the relevant `auth login --domain ...` path
 - require user intent confirmation before writes where appropriate; recommend `--dry-run` previews
 - explain orchestration, data handoff, rollback behavior, and which steps can run in parallel
@@ -6637,7 +6637,7 @@ Implications:
 
 The final stderr line is always:
 
-`[event] exited â€” received N event(s) in Xs (reason: ...)`
+`[event] exited  received N event(s) in Xs (reason: ...)`
 
 | Exit Code | Reason | Trigger |
 |---|---|---|
@@ -6737,11 +6737,11 @@ All 12 raw payloads are V2-enveloped. `lark-cli` flattens `im.message.receive_v1
 Do not blindly `fromjson` non-interactive content.
 
 ```bash
-# text: .content is plain text â€” no fromjson needed
+# text: .content is plain text  no fromjson needed
 lark-cli event consume im.message.receive_v1 --as bot \
   --jq 'select(.message_type=="text") | .content'
 
-# interactive: .content is a JSON string â€” fromjson to parse
+# interactive: .content is a JSON string  fromjson to parse
 lark-cli event consume im.message.receive_v1 --as bot \
   --jq 'select(.message_type=="interactive") | .content | fromjson'
 ```
@@ -6765,11 +6765,11 @@ lark-cli event consume im.message.receive_v1 --as bot \
 Filter by message type:
 
 ```bash
-# text only â€” content is plain human-readable text
+# text only  content is plain human-readable text
 lark-cli event consume im.message.receive_v1 --as bot \
   --jq 'select(.message_type=="text") | .content'
 
-# interactive (card) only â€” parse the card body
+# interactive (card) only  parse the card body
 lark-cli event consume im.message.receive_v1 --as bot \
   --jq 'select(.message_type=="interactive") | .content | fromjson'
 ```
@@ -7134,7 +7134,7 @@ Before using any shortcut, read its corresponding reference.
 
 #### Search Minutes
 
-If the target is a meeting-generated minute, prefer locating the meeting first through `lark-vc`, then bridge to `minute_token`. Interpretation of â€œminutes I participated inâ€ and meeting-context search should follow `minutes +search` behavior exactly.
+If the target is a meeting-generated minute, prefer locating the meeting first through `lark-vc`, then bridge to `minute_token`. Interpretation of minutes I participated in and meeting-context search should follow `minutes +search` behavior exactly.
 
 #### Basic Minute Metadata
 
@@ -7152,7 +7152,7 @@ when the user explicitly asks to request access.
 
 #### Upload Media to Generate Minutes
 
-For requests such as â€œturn this audio/video into minutesâ€, â€œturn this recording into transcript/text/summary/todos/chaptersâ€, follow this exact path:
+For requests such as turn this audio/video into minutes, turn this recording into transcript/text/summary/todos/chapters, follow this exact path:
 
 1. Upload the local media file to Drive and obtain `file_token`.
 2. Use `minutes +upload` on that `file_token` to obtain `minute_url`.
@@ -7224,13 +7224,13 @@ If it returns `[2091005] permission deny`, the caller lacks read access to that 
 
 Search the minute list with filters for keyword, owner, participants, and time range. This is a read-only operation.
 
-Typical triggers include â€œmy minutesâ€, â€œminutes I ownâ€, â€œminutes I participated inâ€, â€œrecent minutesâ€, â€œminutes with keyword Xâ€, and â€œminutes in a given time rangeâ€.
+Typical triggers include my minutes, minutes I own, minutes I participated in, recent minutes, minutes with keyword X, and minutes in a given time range.
 
 Commands:
 
 ```bash
 # Keyword search
-lark-cli minutes +search --query "é¢„ç®—å¤ç›˜"
+lark-cli minutes +search --query ""
 
 # Query minutes within one day (for single-day search, set start and end to the same day)
 lark-cli minutes +search --start 2026-03-10 --end 2026-03-10
@@ -7240,9 +7240,9 @@ lark-cli minutes +search --start "2026-03-10T00:00+08:00" --end "2026-03-17T00:0
 lark-cli minutes +search --start 2026-03-10 --end 2026-03-17
 
 # Keyword + time range
-lark-cli minutes +search --query "é¢„ç®—å¤ç›˜" --start "2026-03-10T00:00+08:00" --end "2026-03-17T00:00+08:00"
-lark-cli minutes +search --query "é¢„ç®—å¤ç›˜" --start "2026-03-10T00:00+08:00"
-lark-cli minutes +search --query "é¢„ç®—å¤ç›˜" --end "2026-03-17T00:00+08:00"
+lark-cli minutes +search --query "" --start "2026-03-10T00:00+08:00" --end "2026-03-17T00:00+08:00"
+lark-cli minutes +search --query "" --start "2026-03-10T00:00+08:00"
+lark-cli minutes +search --query "" --end "2026-03-17T00:00+08:00"
 
 # Filter by participants (open_id, comma-separated)
 lark-cli minutes +search --participant-ids "ou_x,ou_y"
@@ -7265,11 +7265,11 @@ lark-cli minutes +search --participant-ids "me" --start 2026-03-10 --end 2026-03
 lark-cli minutes +search --owner-ids "ou_owner" --participant-ids "ou_x" --start "2026-03-10T00:00+08:00"
 
 # Pagination
-lark-cli minutes +search --query "é¢„ç®—å¤ç›˜" --page-size 20
-lark-cli minutes +search --query "é¢„ç®—å¤ç›˜" --page-size 20 --page-token '<PAGE_TOKEN>'
+lark-cli minutes +search --query "" --page-size 20
+lark-cli minutes +search --query "" --page-size 20 --page-token '<PAGE_TOKEN>'
 
 # Structured JSON output
-lark-cli minutes +search --query "é¢„ç®—å¤ç›˜" --format json
+lark-cli minutes +search --query "" --format json
 ```
 
 Parameters:
@@ -7290,9 +7290,9 @@ Key constraints:
 - At least one filter must be provided.
 - Only `user` identity is supported.
 - `me` resolves to the current user's `open_id`.
-- Natural-language â€œminutes I participated inâ€ defaults to the union of owner and participant searches. Run them separately and de-duplicate by token. Do not assume the APIâ€™s combined semantics.
+- Natural-language minutes I participated in defaults to the union of owner and participant searches. Run them separately and de-duplicate by token. Do not assume the APIs combined semantics.
 - Date-only `--end` includes the full day up to `23:59:59`.
-- If the user clearly refers to a specific meetingâ€™s minutes, prefer locating the meeting first via VC and then retrieving `minute_token`.
+- If the user clearly refers to a specific meetings minutes, prefer locating the meeting first via VC and then retrieving `minute_token`.
 - Always use `--format json`.
 - Prefer `--dry-run` for request-structure debugging.
 - Search time range max is one month. Split longer time ranges into month-sized requests.
@@ -7446,7 +7446,7 @@ Supported source formats:
 Use this to change a minute title.
 
 ```bash
-lark-cli minutes +update --minute-token xxx --topic "å‘¨ä¼šçºªè¦ 2026-05-18"
+lark-cli minutes +update --minute-token xxx --topic " 2026-05-18"
 ```
 
 Parameters:
@@ -7501,13 +7501,13 @@ Commands:
 
 ```bash
 # Direct summary text (Markdown subset)
-lark-cli minutes +summary --minute-token obcnxxxxxxxxxxxxxxxxxxxx --summary "**ä¼šè®®ç»“è®º**\n- æ–¹æ¡ˆ A é€šè¿‡\n- ä¸‹å‘¨è·Ÿè¿›æŽ’æœŸ"
+lark-cli minutes +summary --minute-token obcnxxxxxxxxxxxxxxxxxxxx --summary "****\n-  A \n- "
 
 # Read summary from file
 lark-cli minutes +summary --minute-token obcnxxxxxxxxxxxxxxxxxxxx --summary @summary.md
 
 # Read from stdin
-echo "**ç»“è®º**" | lark-cli minutes +summary --minute-token obcnxxxxxxxxxxxxxxxxxxxx --summary @-
+echo "****" | lark-cli minutes +summary --minute-token obcnxxxxxxxxxxxxxxxxxxxx --summary @-
 
 # Preview API call
 lark-cli minutes +summary --minute-token obcnxxxxxxxxxxxxxxxxxxxx --summary @summary.md --dry-run
@@ -7522,18 +7522,18 @@ The API accepts any text, but the Minutes client renders only a restricted Markd
 Supported example:
 
 ```markdown
-# ä¼šè®®ç»“è®º
+# 
 
-## æ ¸å¿ƒè®¨è®º
+## 
 
-**æ–¹æ¡ˆ A é€šè¿‡**ï¼Œä¸‹å‘¨å¯åŠ¨æŽ’æœŸã€‚
+** A **
 
-### å¾…è·Ÿè¿›
-- é¢„ç®—å®¡æ‰¹
-- æŽ’æœŸç¡®è®¤
+### 
+- 
+- 
 
-1. å¼ ä¸‰è´Ÿè´£é¢„ç®—
-2. æŽå››è´Ÿè´£æŽ’æœŸ
+1. 
+2. 
 ```
 
 Required scope: `minutes:minutes:update`.
@@ -7550,18 +7550,18 @@ Commands:
 
 ```bash
 # Single add
-lark-cli minutes +todo --minute-token obcnxxxxxxxxxxxxxxxxxxxx --operation add --todo "è·Ÿè¿›é¢„ç®—å®¡æ‰¹" --is-done=false --as user
+lark-cli minutes +todo --minute-token obcnxxxxxxxxxxxxxxxxxxxx --operation add --todo "" --is-done=false --as user
 
 # Batch add
 lark-cli minutes +todo --minute-token obcnxxxxxxxxxxxxxxxxxxxx --as user --todos '[
-  {"operation":"add","content":"æ™šä¸Šå¥½1","is_done":true},
-  {"operation":"add","content":"æ™šä¸Šå¥½2","is_done":false}
+  {"operation":"add","content":"1","is_done":true},
+  {"operation":"add","content":"2","is_done":false}
 ]'
 
 # Mixed batch
 lark-cli minutes +todo --minute-token obcnxxxxxxxxxxxxxxxxxxxx --as user --todos '[
-  {"operation":"add","content":"æ–°å¾…åŠž","is_done":false},
-  {"operation":"update","todo_id":"1234567890","content":"å·²æ›´æ–°","is_done":true},
+  {"operation":"add","content":"","is_done":false},
+  {"operation":"update","todo_id":"1234567890","content":"","is_done":true},
   {"operation":"delete","todo_id":"9876543210"}
 ]'
 
@@ -7569,11 +7569,11 @@ lark-cli minutes +todo --minute-token obcnxxxxxxxxxxxxxxxxxxxx --as user --todos
 lark-cli minutes +todo --minute-token obcnxxxxxxxxxxxxxxxxxxxx --as user --todos @todos.json
 
 # Single update / delete
-lark-cli minutes +todo --minute-token obcnxxxxxxxxxxxxxxxxxxxx --operation update --todo-id 1234567890 --todo "æ•´ç†ä¼šè®®çºªè¦" --is-done --as user
+lark-cli minutes +todo --minute-token obcnxxxxxxxxxxxxxxxxxxxx --operation update --todo-id 1234567890 --todo "" --is-done --as user
 lark-cli minutes +todo --minute-token obcnxxxxxxxxxxxxxxxxxxxx --operation delete --todo-id 1234567890 --as user
 
 # Preview
-lark-cli minutes +todo --minute-token obcnxxxxxxxxxxxxxxxxxxxx --operation add --todo "æ–°å¾…åŠž" --is-done --dry-run --as user
+lark-cli minutes +todo --minute-token obcnxxxxxxxxxxxxxxxxxxxx --operation add --todo "" --is-done --dry-run --as user
 ```
 
 Batch JSON rules:
@@ -7746,16 +7746,16 @@ Prerequisites:
 
 ### Identity
 
-All `vc` commands default to `--as user`. `+search` and `meeting get` also support `--as bot` where documented, but this skillâ€™s normal path is user-oriented historical access.
+All `vc` commands default to `--as user`. `+search` and `meeting get` also support `--as bot` where documented, but this skills normal path is user-oriented historical access.
 
 Do not use Calendar to search ended meetings because it misses instant meetings.
 
 ```bash
-# BAD â€” use calendar for yesterday's meeting history; it misses instant meetings
-lark-cli calendar +search-event --query "ç«™ä¼š" --start <start_time> --end <end_time>
+# BAD  use calendar for yesterday's meeting history; it misses instant meetings
+lark-cli calendar +search-event --query "" --start <start_time> --end <end_time>
 
-# GOOD â€” use vc +search for ended meetings
-lark-cli vc +search --query "ç«™ä¼š" --start <start_time> --end <end_time>
+# GOOD  use vc +search for ended meetings
+lark-cli vc +search --query "" --start <start_time> --end <end_time>
 ```
 
 ### Shortcuts
@@ -7772,9 +7772,9 @@ Read the corresponding reference before using each shortcut.
 
 | User Intent | Route |
 |----------|--------|
-| â€œYesterdayâ€™s meetingsâ€, â€œlast weekâ€™s meetingsâ€, ended meetings | This skill, `+search` |
+| Yesterdays meetings, last weeks meetings, ended meetings | This skill, `+search` |
 | Calendar or future meetings | `lark-calendar` |
-| â€œWhat meetings are there today?â€ | Combine `vc +search` for ended meetings with Calendar for upcoming ones |
+| What meetings are there today? | Combine `vc +search` for ended meetings with Calendar for upcoming ones |
 | Only a natural-language note title and request for transcript or who-said-what | Start with `lark-drive` / `lark-doc`, and only enter `lark-note` after obtaining `note_id` or explicit `vc-node-id` |
 | Real robot join/leave or live in-meeting events | `lark-vc-agent` |
 | Minute metadata such as title, duration, cover, or link | Use `vc +detail` or `vc +recording` to get `minute_token`, then use `lark-minutes` |
@@ -7794,10 +7794,10 @@ Read the corresponding reference before using each shortcut.
 | User Intent | Required Artifact | Prohibited Behavior |
 |---------|-------------|------|
 | Refine, summarize, re-summarize, review, or independently analyze meeting content | Use the raw transcript path or minute transcript path and analyze from original dialogue | Do not simply restate AI summary doc content |
-| View todos or chapters | AI note doc or minute AI artifacts, because they are more structured | â€” |
-| View note links or document URLs | Return links only; no need to read content | â€” |
-| Directly inspect AI summary output | Read the AI note doc | â€” |
-| â€œWho said whatâ€ or full speaking record | Use transcript path | â€” |
+| View todos or chapters | AI note doc or minute AI artifacts, because they are more structured |  |
+| View note links or document URLs | Return links only; no need to read content |  |
+| Directly inspect AI summary output | Read the AI note doc |  |
+| Who said what or full speaking record | Use transcript path |  |
 
 Transcript routing must go through `note_display_type` after `vc +detail` -> `note +detail`. Never decide based only on whether `verbatim_doc_token` is empty.
 
@@ -7815,7 +7815,7 @@ When reading a note doc, the first `<whiteboard>` tag in the note markdown is th
 
 Artifact directory rule: store all downloaded artifacts for the same meeting under `./minutes/{minute_token}/` when possible so recording, transcript, and cover remain grouped.
 
-When the user says â€œnoteâ€, â€œsummaryâ€, or â€œnote contentâ€, return both `note_doc_token` and `meeting_note` when available. If intent is ambiguous, expose all relevant document links instead of deciding for the user.
+When the user says note, summary, or note content, return both `note_doc_token` and `meeting_note` when available. If intent is ambiguous, expose all relevant document links instead of deciding for the user.
 
 #### Note and Transcript Links
 
@@ -7834,7 +7834,7 @@ lark-cli docs +fetch --doc <doc_token> --doc-format markdown
 
 #### Participant Snapshot Queries
 
-For â€œwho attended this meetingâ€, use the participant snapshot API rather than live meeting events:
+For who attended this meeting, use the participant snapshot API rather than live meeting events:
 
 ```bash
 lark-cli vc meeting get --params '{"meeting_id":"<meeting_id>","with_participants":true}'
@@ -7846,18 +7846,18 @@ Use `lark-vc-agent` only for live meeting event streams, not retrospective parti
 
 ```text
 Meeting
-â”œâ”€â”€ Note
-â”‚   â”œâ”€â”€ MainDoc (note_doc_token)
-â”‚   â”œâ”€â”€ MeetingNotes (meeting_note, via calendar path)
-â”‚   â”œâ”€â”€ VerbatimDoc (verbatim_doc_token, normal notes)
-â”‚   â”œâ”€â”€ UnifiedTranscript (via note +transcript, unified notes)
-â”‚   â””â”€â”€ SharedDoc
-â””â”€â”€ Minutes
-    â”œâ”€â”€ Transcript
-    â”œâ”€â”€ Summary
-    â”œâ”€â”€ Todos
-    â”œâ”€â”€ Chapters
-    â””â”€â”€ Keywords
+ Note
+    MainDoc (note_doc_token)
+    MeetingNotes (meeting_note, via calendar path)
+    VerbatimDoc (verbatim_doc_token, normal notes)
+    UnifiedTranscript (via note +transcript, unified notes)
+    SharedDoc
+ Minutes
+     Transcript
+     Summary
+     Todos
+     Chapters
+     Keywords
 ```
 
 Boundary rules:
@@ -7910,7 +7910,7 @@ Routing:
 
 - Past ended meetings -> `lark-vc`
 - Future scheduled meetings -> `lark-calendar`
-- â€œTodayâ€™s meetingsâ€ -> combine VC ended meetings with Calendar upcoming meetings
+- Todays meetings -> combine VC ended meetings with Calendar upcoming meetings
 
 #### VC Domain and Artifact Chains
 
@@ -7991,13 +7991,13 @@ Use these rules rather than mixing domains heuristically.
 
 This searches ended historical meetings. It is user-only and read-only.
 
-The `--query` parameter should be used only for genuine meeting keywords such as topic, project name, review name, or customer name. Do not fill `--query` with action phrases like â€œreview all meetingsâ€ or â€œsummarize topicsâ€. For broad retrospective requests, search by time range and participant/organizer filters, then fetch artifacts afterward.
+The `--query` parameter should be used only for genuine meeting keywords such as topic, project name, review name, or customer name. Do not fill `--query` with action phrases like review all meetings or summarize topics. For broad retrospective requests, search by time range and participant/organizer filters, then fetch artifacts afterward.
 
 Commands:
 
 ```bash
 # Keyword search
-lark-cli vc +search --query "å‘¨ä¼š"
+lark-cli vc +search --query ""
 
 # Query meetings on one day
 lark-cli vc +search --start 2026-03-10 --end 2026-03-10
@@ -8014,7 +8014,7 @@ lark-cli vc +search --room-ids "123,456"
 lark-cli vc +search --organizer-ids "ou_user1" --room-ids "123" --start "2026-03-10T00:00+08:00"
 
 # Pagination
-lark-cli vc +search --query "å‘¨ä¼š" --page-token "<PAGE_TOKEN>"
+lark-cli vc +search --query "" --page-token "<PAGE_TOKEN>"
 ```
 
 Parameters:
@@ -8173,16 +8173,16 @@ Typical routing:
 
 | User Intent Example | Route |
 | --- | --- |
-| â€œJoin meeting 123456789â€, â€œlet the robot attendâ€, â€œhave the robot listen inâ€ | `+meeting-join` |
-| â€œWho just joined?â€, â€œwho is speaking?â€, â€œis anyone sharing?â€ for a live meeting | `+meeting-events` |
-| â€œWhich meeting am I in now?â€, â€œfind a current meeting_id I can readâ€ | `+meeting-list-active` |
-| â€œSend a line in the meetingâ€, â€œtell everyone Xâ€, â€œsend no-sound / looks-good feedbackâ€ | `+meeting-message-send` |
-| â€œLeave the meetingâ€ | `+meeting-leave` |
-| â€œWho attended yesterday?â€, â€œsearch yesterdayâ€™s meetingâ€, â€œread note/transcript/recordingâ€ | `lark-vc` |
+| Join meeting 123456789, let the robot attend, have the robot listen in | `+meeting-join` |
+| Who just joined?, who is speaking?, is anyone sharing? for a live meeting | `+meeting-events` |
+| Which meeting am I in now?, find a current meeting_id I can read | `+meeting-list-active` |
+| Send a line in the meeting, tell everyone X, send no-sound / looks-good feedback | `+meeting-message-send` |
+| Leave the meeting | `+meeting-leave` |
+| Who attended yesterday?, search yesterdays meeting, read note/transcript/recording | `lark-vc` |
 
 ### Identity Routing Rules
 
-Speak to the user in terms of â€œuser identityâ€ and â€œapplication identityâ€, not internal shorthand.
+Speak to the user in terms of user identity and application identity, not internal shorthand.
 
 | Scenario | Identity | Rule |
 | ---- | -------- | -------- |
@@ -8212,7 +8212,7 @@ Hard rule: whichever identity path produced the `meeting_id` must also be used f
 - Prefer `--format pretty` for human-readable timelines and `--format json` for structured downstream handling.
 - If the response indicates more pages, the current result is incomplete. Continue paging unless the user explicitly said not to.
 - Save and return `page_token` for incremental continuation.
-- For live meeting answers such as â€œwhat is happening nowâ€, always re-query the current event stream first. Do not answer using stale event results unless the user explicitly wants analysis of an earlier snapshot.
+- For live meeting answers such as what is happening now, always re-query the current event stream first. Do not answer using stale event results unless the user explicitly wants analysis of an earlier snapshot.
 
 #### Send In-Meeting Text or Reaction
 
@@ -8258,13 +8258,13 @@ If `--as bot` reports permission errors, do not tell the user to run `auth login
 
 1. early-access enablement and CLI-provided `hint` / `console_url`
 2. app published and installed in the tenant
-3. â€œpermission-accessible data rangeâ€ enabled and saved
-4. data-range filter configured so meeting ownership overlaps the appâ€™s availability scope
+3. permission-accessible data range enabled and saved
+4. data-range filter configured so meeting ownership overlaps the apps availability scope
 5. if still blocked, inspect early-access graylist/privilege settings
 
 ### User Identity Rejection Handling
 
-If user identity fails for `+meeting-list-active` or `+meeting-events` due to scope, follow the dedicated meeting-query permission path. If the product path itself does not support user identity for the userâ€™s intent, then switch to the bot path only when the userâ€™s intent supports that scenario.
+If user identity fails for `+meeting-list-active` or `+meeting-events` due to scope, follow the dedicated meeting-query permission path. If the product path itself does not support user identity for the users intent, then switch to the bot path only when the users intent supports that scenario.
 
 ## Reference Content
 
@@ -8371,7 +8371,7 @@ Important behavior:
 - For bot identity, the robot must currently be in the meeting for live meetings, or must have been in the meeting during the 5-minute grace window after end.
 - If bot identity was never actually in the meeting, the backend usually returns `10005 bot is not in meeting`.
 - Default operational policy is to use `--page-all` unless the user explicitly wants one page.
-- When answering â€œwhat is happening nowâ€, always refresh by re-running `+meeting-events` before answering.
+- When answering what is happening now, always refresh by re-running `+meeting-events` before answering.
 
 Output structure includes `meeting`, `identity`, `events`, `warnings`, `has_more`, and `page_token`.
 
@@ -8384,7 +8384,7 @@ Common event types include:
 - `magic_share_started`
 - `magic_share_ended`
 
-If the question is â€œwhat is this meeting aboutâ€ and the event stream shows a shared document, do not summarize based only on the share event title. Fetch the latest shared document content first when possible. If document fetch fails, clearly state that the summary is based only on the event stream.
+If the question is what is this meeting about and the event stream shows a shared document, do not summarize based only on the share event title. Fetch the latest shared document content first when possible. If document fetch fails, clearly state that the summary is based only on the event stream.
 
 #### Forwarding Meeting Chat and Reactions to IM
 
@@ -8395,7 +8395,7 @@ When forwarding live meeting chat to IM, construct a proper Feishu `post` messag
 - If the meeting reaction key is on the whitelist, encode it as a post `emotion` node.
 - If not, preserve it as literal text like `[ReactionKey]`.
 - Do not normalize case or guess mappings.
-- If the user already said â€œsend it to meâ€, send directly to the current user using bot identity by default.
+- If the user already said send it to me, send directly to the current user using bot identity by default.
 
 ### `references/lark-vc-agent-meeting-message-send.md`
 
@@ -8416,7 +8416,7 @@ Parameters:
 Text example:
 
 ```bash
-lark-cli vc +meeting-message-send --as user --meeting-id <meeting_id> --text "ç¨ç­‰ï¼Œæˆ‘åœ¨çœ‹æ–‡æ¡£"
+lark-cli vc +meeting-message-send --as user --meeting-id <meeting_id> --text ""
 ```
 
 Reaction examples:
@@ -8471,10 +8471,10 @@ Prerequisites:
 
 ### Applicable Scenarios
 
-- â€œHelp meæ•´ç†/organize this weekâ€™s meeting notesâ€
-- â€œSummarize recent meetingsâ€
-- â€œGenerate a weekly meeting reportâ€
-- â€œSee what meetings happened today / this weekâ€
+- Help me/organize this weeks meeting notes
+- Summarize recent meetings
+- Generate a weekly meeting report
+- See what meetings happened today / this week
 
 ### Preconditions
 
@@ -8509,10 +8509,10 @@ Default is the past 7 days.
 
 Interpretation rules:
 
-- â€œtodayâ€ -> current day
-- â€œthis weekâ€ -> Monday through now
-- â€œlast weekâ€ -> previous Monday through previous Sunday
-- â€œthis monthâ€ -> first day through now
+- today -> current day
+- this week -> Monday through now
+- last week -> previous Monday through previous Sunday
+- this month -> first day through now
 
 Use a system command to compute actual dates; do not mental-calculate them.
 
@@ -8545,7 +8545,7 @@ lark-cli note +detail --note-id "note_id"
 Rules:
 
 - Query at most 50 meeting IDs per `vc +detail` batch.
-- Some meetings may have no `note_id` or return `no notes available`. Mark them as â€œno noteâ€ in the final report.
+- Some meetings may have no `note_id` or return `no notes available`. Mark them as no note in the final report.
 - Record `note_id`, `note_display_type`, `note_doc_token`, and `verbatim_doc_token` for each note-bearing meeting.
 - Transcript routing depends on `note_display_type`:
   - `normal` -> transcript is a shareable document via `verbatim_doc_token`
@@ -8573,9 +8573,9 @@ Choose output form based on time span:
 Read `../lark-doc/SKILL.md` before creating or updating documents.
 
 ```bash
-lark-cli docs +create --doc-format markdown --content $'<title>ä¼šè®®çºªè¦æ±‡æ€» (<start> - <end>)</title>\n<å†…å®¹>'
+lark-cli docs +create --doc-format markdown --content $'<title> (<start> - <end>)</title>\n<>'
 # or append to an existing document
-lark-cli docs +update --doc "<url_or_token>" --command append --doc-format markdown --content $'<å†…å®¹>'
+lark-cli docs +update --doc "<url_or_token>" --command append --doc-format markdown --content $'<>'
 ```
 
 ### References
@@ -8588,3 +8588,4 @@ lark-cli docs +update --doc "<url_or_token>" --command append --doc-format markd
 ### Reference Subtree
 
 This skill directory has no `references/` subtree. The workflow depends on the referenced VC and Note materials listed above.
+
